@@ -389,7 +389,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ad406e16db761438c90d2414f93065, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestScript
-  heroType: 1
+  heroType: 0
   dialogueRunner: {fileID: 1030362404}
 --- !u!4 &667463094
 Transform:
