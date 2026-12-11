@@ -1,0 +1,77 @@
+﻿title: Start
+position: -577,-55
+---
+<<declare $heroType = "Warrior">>
+Héroe: El Urco aparece. Señal de mal augurio. Trae la muerte. [select value={$heroType} Warrior="La provoca él." Other="" /] 
+->  [select value={$heroType} Warrior="Largaos, bestia" Other="Fuera de aquí, extraña criatura"/]
+    Urco: ¿O qué?
+    <<if $heroType == "Warrior">>
+    Urco: No escaparás del destino.
+    <<else>>
+    Urco: Sabes que no puedes conmigo.
+    <<endif>>
+    -> Tienes razón.
+        <<jump Hijo>>
+    -> He de intentarlo.
+        <<jump Combate>>
+    <<if $heroType == "Warrior">>
+    -> Sí, si os mato.
+        <<jump Combate>>
+    <<endif>>
+-> -Desenfundar- <<if $heroType == "Warrior">>
+    Urco: ¿Esas tenemos?
+    <<if $heroType == "Warrior">>
+    Héroe: No puedes conmigo.
+    <<endif>>
+    <<jump Combate>>
+-> Peor augurio es mi presencia <<if $heroType == "Warrior">>
+    Urco: El mensaje de la mía es más claro.
+    <<jump Hijo>>
+-> ¿Qué hacéis aquí?
+    Urco: Significo la muerte.
+    <<jump Hijo>>
+===
+
+title: Hijo
+position: -190,-143
+---
+Héroe: ¿Qué ocurrirá?
+Urco: Es tu hijo.
+-> Os lo he advertido. <<if $heroType == "Warrior">>
+    <<jump Combate>>
+-> Debe haber algo que hacer.
+    <<if $heroType == "Warrior">>
+    Urco: Pasad con él el tiempo perdido.
+    <<else>>
+    Urco: No hay nada que hacer, pero os mostraré piedad.
+    <<endif>>
+    <<if $heroType == "Warrior">>
+    -> [select value={$heroType} Warrior="Os encontraré."/]
+        <<jump NoInfo>>
+    -> [select value={$heroType} Warrior="Tendré más"/]
+        <<jump Combate>>
+    <<endif>>
+    -> Gracias.
+        <<jump Info>>
+-> Sois una horrible bestia. <<if $heroType == "Warrior">>
+    Urco: Solo soy el mensajero.
+    <<jump NoInfo>>
+===
+
+title: Info
+position: 261,-318
+---
+Narrador: Has conseguido información valiosa.
+===
+
+title: NoInfo
+position: 251,34
+---
+Narrador: No has conseguido información.
+===
+
+title: Combate
+position: -197,143
+---
+Narrador: Comienza el combate.
+===
