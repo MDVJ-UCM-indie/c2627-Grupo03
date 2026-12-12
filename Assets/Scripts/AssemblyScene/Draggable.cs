@@ -1,0 +1,215 @@
+using System;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+
+public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
+{
+
+    [Header("Configurable Parameters")]
+    [SerializeField] private bool returnOnRelease;
+    [Tooltip("How fast does the fragment follow the cursor once it's being dragged.")]
+    [SerializeField] private float followSmoothness = 5.0f;
+    [Tooltip("How fast the fragment goes back to the side table.")]
+    [SerializeField] private float returnSpeed = 1.0f;
+    [Tooltip("Size multiplier for fragment growth when being grabbed.")]
+    [SerializeField] private float sizeMult = 1.1f;
+    [Tooltip("Time in seconds it takes the fragment to grow or shrink.")]
+    [SerializeField] private float sizeSpeed = 1.0f;
+    [Tooltip("Radius for the fragment to detect the slot when dragging")]
+    [SerializeField] private float dropRadius = 0.0f;
+
+    private bool isDragging;
+    private Vector3 grabOffset;
+    private Vector3 originalPosition;
+    private SpriteRenderer spriteRenderer;
+    private int originalSortingOrder;
+    private int dragSortingOrder = 1000;
+
+    private bool attached;
+    private DropTarget slotAttached;
+    
+    private Vector3 mousePositionToFollow;
+    private Vector3 originalScale;
+    private Vector3 newScale;
+    private bool needScaleChange;
+    private Vector3 scaleChangeVelocity = new Vector3(0.0f, 0.0f, 2.0f);
+    private Transform originalParent;
+    private Camera mainCamera;
+
+
+    private bool TryGetMousePosition(PointerEventData eventData, out Vector3 worldPosition)
+    {
+        Plane dragPlane = new Plane(mainCamera.transform.forward, transform.position);
+        Ray ray = mainCamera.ScreenPointToRay(eventData.position);
+
+        if(!dragPlane.Raycast(ray, out float distance))
+        {
+            worldPosition = default;
+            return false;
+        }
+        worldPosition = ray.GetPoint(distance);
+        return true;
+    }
+
+    private void setMousePositionToFollow(Vector3 mouseWorldPos)
+    {
+        mousePositionToFollow = mouseWorldPos + grabOffset;
+        mousePositionToFollow.z = transform.position.z;
+    }
+    private void DetachFromSlot()
+    {
+        attached = false;
+        slotAttached.DetachPiece();
+        slotAttached = null;
+        transform.SetParent(originalParent);
+    }
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        if (!TryGetMousePosition(eventData, out Vector3 mouseWorldPos))
+            return;
+        //MoveToFront()
+        if(attached)
+        {
+            DetachFromSlot();
+        }
+
+        newScale = new Vector3(originalScale.x * sizeMult, originalScale.y * sizeMult, originalScale.z);
+        needScaleChange = true;
+
+        grabOffset = transform.position - mouseWorldPos;
+        setMousePositionToFollow(mouseWorldPos);
+        isDragging = true;
+    }
+
+    private static long SortingValue(Collider2D collider)
+    {
+        var renderer = collider.GetComponentInParent<SpriteRenderer>();
+        if(renderer == null)
+            return 0;
+        
+        return (long)SortingLayer.GetLayerValueFromID(renderer.sortingLayerID) * 100000 + renderer.sortingOrder;
+    }
+
+    private DropTarget FindSlotToAttach(PointerEventData eventData)
+    {
+        if(!TryGetMousePosition(eventData, out Vector3 point))
+            return null;
+        
+        Collider2D[] targetsHit = dropRadius > 0.0f
+            ? Physics2D.OverlapCircleAll(point, dropRadius)
+            : Physics2D.OverlapPointAll(point);
+        DropTarget best = null;
+        long bestSort = long.MinValue;
+
+        foreach(Collider2D hit in targetsHit)
+        {
+            if(hit == null || hit.transform.IsChildOf(transform))
+                continue;
+            var target = hit.GetComponentInParent<DropTarget>();
+            if(target == null)
+                continue;
+            
+            long sort = SortingValue(hit);
+            if(sort > bestSort)
+            {
+                bestSort = sort;
+                best = target;
+            }
+        }
+        return best;
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        if(!isDragging)
+            return;
+        if(!TryGetMousePosition(eventData, out Vector3 mouseWorldPos))
+            return;
+
+        setMousePositionToFollow(mouseWorldPos);
+
+        DropTarget target = FindSlotToAttach(eventData);
+        
+        /*if(target != null && target.TryAcceptPiece(this, true))
+        {
+            SetOutline(true);
+        }else{
+            SetOutline(false);
+        }*/
+        
+    }
+
+    private bool AttachToSlot(DropTarget targetSlot)
+    {
+        if(targetSlot == null || !targetSlot.TryAcceptPiece(this, false))
+            return false;
+        
+        transform.SetParent(targetSlot.transform);
+        transform.position = targetSlot.transform.position;
+        slotAttached = targetSlot;
+        return true;
+    }
+
+    private bool TryAttachToSlot(PointerEventData eventData)
+    {
+        DropTarget targetSlot = FindSlotToAttach(eventData);
+
+        if(targetSlot != null)
+            attached = AttachToSlot(targetSlot);
+        return attached;
+    }
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        if(!isDragging)
+            return;
+        
+        //RestoreOrder()
+        isDragging = false;
+
+        newScale = originalScale;
+        needScaleChange = true;
+        
+        if(!TryAttachToSlot(eventData))
+            return;
+        
+    }
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        isDragging = false;
+        attached = false;
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        mainCamera = mainCamera = Camera.main;
+        originalScale = transform.localScale;
+        needScaleChange = false;
+        if(transform.parent != null)
+            originalParent = transform.parent.transform;
+        if(returnOnRelease)
+            originalPosition = transform.position;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if(isDragging)
+        {
+            transform.position = Vector3.Lerp(transform.position, mousePositionToFollow, Time.deltaTime * followSmoothness);
+        }else if (!isDragging && !attached && returnOnRelease){
+            transform.position = Vector3.Lerp(transform.position, originalPosition, Time.deltaTime * returnSpeed);
+        }
+
+        if(needScaleChange && !attached)
+        {
+            float changeSpeed = sizeSpeed / 2.5f;
+            transform.localScale = Vector3.SmoothDamp(transform.localScale, newScale, ref scaleChangeVelocity, changeSpeed);
+            if(scaleChangeVelocity.sqrMagnitude < 0.0001f)
+            {
+                needScaleChange = false;
+                scaleChangeVelocity = new Vector3 (0.0f, 0.0f, 2.0f);
+            }
+        }
+    }
+}
