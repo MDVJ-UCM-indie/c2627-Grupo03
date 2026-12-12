@@ -40,11 +40,10 @@ public class DropTarget : MonoBehaviour
         
         if(holdsPiece)
         {
-            if(piece.GetComponent<FragmentData>().GetFragmentType() != slotType)
-            {
-                return false;
-            }
+            return false;
         }
+        if(piece.GetComponent<FragmentData>().GetFragmentType() != slotType)
+            return false;
         if(justChecking)
         {
             return true;

@@ -14,10 +14,10 @@ public class FragmentData : MonoBehaviour
 
     public string GetFragmentType()
     {
-        if(myHeroData == null && myBeastData != null)
+        if(myHeroData != null && myBeastData == null)
         {
             return "Hero";
-        }else if (myHeroData != null && myBeastData == null)
+        }else if (myHeroData == null && myBeastData != null)
         {
             return "Beast";
         }

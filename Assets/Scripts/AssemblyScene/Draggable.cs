@@ -11,11 +11,11 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
     [Tooltip("How fast does the fragment follow the cursor once it's being dragged.")]
     [SerializeField] private float followSmoothness = 5.0f;
     [Tooltip("How fast the fragment goes back to the side table.")]
-    [SerializeField] private float returnSpeed = 1.0f;
+    [SerializeField] private float returnSpeed = 0.2f;
     [Tooltip("Size multiplier for fragment growth when being grabbed.")]
-    [SerializeField] private float sizeMult = 1.1f;
+    [SerializeField] private float sizeMult = 1.2f;
     [Tooltip("Time in seconds it takes the fragment to grow or shrink.")]
-    [SerializeField] private float sizeSpeed = 1.0f;
+    [SerializeField] private float sizeSpeed = 0.2f;
     [Tooltip("Radius for the fragment to detect the slot when dragging")]
     [SerializeField] private float dropRadius = 0.0f;
 
@@ -82,8 +82,8 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
         if(attached)
         {
             DetachFromSlot();
+            
         }
-
         newScale = new Vector3(originalScale.x * sizeMult, originalScale.y * sizeMult, originalScale.z);
         needScaleChange = true;
 
@@ -194,13 +194,27 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
         needScaleChange = true;
         
         if(!TryAttachToSlot(eventData))
+        {
+            if(returnOnRelease)
+            {
+                Vector2 newOriginalPos = originalParent.GetComponent<FragmentSpawner>().RandomPointOnTable();
+                originalPosition = new Vector3(newOriginalPos.x, newOriginalPos.y, originalPosition.z);
+            }
             return;
-        
+        }
     }
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        /*
+         *This is done to adjust the collider shape to that of the fragment, 
+         *since there will be different shapes for each fragment this is the easiest way
+         *to do it that doesnt seem to break anything.
+        */
+        Destroy(GetComponent<PolygonCollider2D>());
+        PolygonCollider2D myCollider = gameObject.AddComponent<PolygonCollider2D>();
+        myCollider.isTrigger = true;
+
         isDragging = false;
         attached = false;
         spriteRenderer = GetComponent<SpriteRenderer>();
