@@ -4,10 +4,11 @@ using UnityEngine.Events;
 public class DropTarget : MonoBehaviour
 {
 
+    [SerializeField] public string slotType;
     private bool slotFilled;
     private Draggable pieceAttached;
     //private CoreFragmentController myCoreController;
-    //private SlotType to be defined but it will hold the type of fragment that goes on the slot
+    
 
     [System.Serializable] public class DropEvent : UnityEvent<DropTarget> {}
     public DropEvent onPieceAttached = new DropEvent();
@@ -15,6 +16,7 @@ public class DropTarget : MonoBehaviour
 
     public bool holdsPiece;
 
+    public Draggable getPieceAttached(){return pieceAttached;}
     private bool AttachPiece(Draggable piece)
     {
         if(piece == null)
@@ -28,9 +30,6 @@ public class DropTarget : MonoBehaviour
     public void DetachPiece()
     {
         slotFilled = false;
-        /*if(holdsPiece)
-            tell myCoreController to remove the piece from the game manager
-        */
         pieceAttached = null;
         onPieceDettached.Invoke(this);
     }
@@ -39,10 +38,13 @@ public class DropTarget : MonoBehaviour
         if(slotFilled)
             return false;
         
-        /*if(holdsPiece)
+        if(holdsPiece)
         {
-            If type of piece is different to the type in the slot returns false
-        }*/
+            if(piece.GetComponent<FragmentData>().GetFragmentType() != slotType)
+            {
+                return false;
+            }
+        }
         if(justChecking)
         {
             return true;

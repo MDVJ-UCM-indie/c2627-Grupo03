@@ -65,11 +65,20 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
         transform.SetParent(originalParent);
     }
 
+    private void MoveToFront()
+    {
+        if(spriteRenderer != null)
+        {
+            originalSortingOrder = spriteRenderer.sortingOrder;
+            spriteRenderer.sortingOrder = dragSortingOrder;
+        }
+    }
+
     public void OnPointerDown(PointerEventData eventData)
     {
         if (!TryGetMousePosition(eventData, out Vector3 mouseWorldPos))
             return;
-        //MoveToFront()
+        MoveToFront();
         if(attached)
         {
             DetachFromSlot();
@@ -120,6 +129,11 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
         }
         return best;
     }
+    
+    private void SetOutline(bool enabled)
+    {
+        spriteRenderer.material.SetFloat("_OutlineThickness", enabled ? 4f : 0f);
+    }
 
     public void OnDrag(PointerEventData eventData)
     {
@@ -132,12 +146,12 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
 
         DropTarget target = FindSlotToAttach(eventData);
         
-        /*if(target != null && target.TryAcceptPiece(this, true))
+        if(target != null && target.TryAcceptPiece(this, true))
         {
             SetOutline(true);
         }else{
             SetOutline(false);
-        }*/
+        }
         
     }
 
@@ -160,12 +174,20 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
             attached = AttachToSlot(targetSlot);
         return attached;
     }
+
+    private void RestoreOrder()
+    {
+        if(spriteRenderer != null)
+        {
+            spriteRenderer.sortingOrder = originalSortingOrder;
+        }
+    }
     public void OnPointerUp(PointerEventData eventData)
     {
         if(!isDragging)
             return;
         
-        //RestoreOrder()
+        RestoreOrder();
         isDragging = false;
 
         newScale = originalScale;
@@ -185,6 +207,7 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
         mainCamera = mainCamera = Camera.main;
         originalScale = transform.localScale;
         needScaleChange = false;
+        SetOutline(false);
         if(transform.parent != null)
             originalParent = transform.parent.transform;
         if(returnOnRelease)
