@@ -184,7 +184,7 @@ MonoBehaviour:
   returnSpeed: 8
   sizeMult: 1.2
   sizeSpeed: 0.2
-  dropRadius: 0
+  dropRadius: 1
 --- !u!114 &1565931564006477188
 MonoBehaviour:
   m_ObjectHideFlags: 0

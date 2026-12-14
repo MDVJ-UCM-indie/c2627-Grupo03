@@ -1,16 +1,38 @@
+using TMPro;
+using Unity.VectorGraphics;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class AssemblyManager : MonoBehaviour
 {
+    public GameObject textPanel;
+    public TMP_Text panelText;
+    public Button interpretButton;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        textPanel.SetActive(false);
+        interpretButton.gameObject.SetActive(false);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void onFragment()
     {
-        
+        panelText.GetComponent<AssemblyTypeWriter>().PlayTypeWriter("Fragmento colocado");
+    }
+
+    public void onAllFragments()
+    {
+        //The button appears
+        if(GameManager.Instance.CurrentLevel.SelectedHero != null && GameManager.Instance.CurrentLevel.SelectedBeast != null)
+        {
+            panelText.GetComponent<AssemblyTypeWriter>().PlayTypeWriter("Listo para interpretar");
+            interpretButton.gameObject.SetActive(true);
+        }
+    }
+
+    public void onInterpretButtonClic()
+    {
+        GameManager.Instance.GoTo(SceneNames.Dialogue, false);
     }
 }

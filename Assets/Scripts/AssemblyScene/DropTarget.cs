@@ -7,14 +7,12 @@ public class DropTarget : MonoBehaviour
     [SerializeField] public string slotType;
     private bool slotFilled;
     private Draggable pieceAttached;
-    //private CoreFragmentController myCoreController;
-    
 
     [System.Serializable] public class DropEvent : UnityEvent<DropTarget> {}
     public DropEvent onPieceAttached = new DropEvent();
     public DropEvent onPieceDettached = new DropEvent();
 
-    public bool holdsPiece;
+    private bool holdsPiece;
 
     public Draggable getPieceAttached(){return pieceAttached;}
     private bool AttachPiece(Draggable piece)

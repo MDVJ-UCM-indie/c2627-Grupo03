@@ -1,12 +1,16 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class CoreFragmentController : MonoBehaviour
 {
     public DropTarget[] slotList;
     [SerializeField] private List<HeroData> _availableHeroes = new();
     [SerializeField] private List<BeastData> _availableBeasts = new();
+
+    [System.Serializable] public class CoreFragEvent : UnityEvent<CoreFragmentController>{}
+    public CoreFragEvent onCoreFragmentFull = new CoreFragEvent();
 
     public IReadOnlyList<HeroData> AvailableHeroes => _availableHeroes;
     public IReadOnlyList<BeastData> AvailableBeasts => _availableBeasts;
@@ -50,6 +54,7 @@ public class CoreFragmentController : MonoBehaviour
                 }
             }
             GameManager.Instance.CurrentLevel.SelectCharacters(heroToSet, beastToSet);
+            onCoreFragmentFull.Invoke(this);
             //Code to set up to prepare de scene change
         }
     }

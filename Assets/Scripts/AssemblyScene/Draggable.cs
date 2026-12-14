@@ -145,8 +145,8 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
         setMousePositionToFollow(mouseWorldPos);
 
         DropTarget target = FindSlotToAttach(eventData);
-        
-        if(target != null && target.TryAcceptPiece(this, true))
+
+        if(target != null && target.TryAcceptPiece(this, true) && Vector3.Distance (transform.position, mouseWorldPos) < 1.0f)
         {
             SetOutline(true);
         }else{
@@ -163,6 +163,7 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
         transform.SetParent(targetSlot.transform);
         transform.position = targetSlot.transform.position;
         slotAttached = targetSlot;
+        SetOutline(false);
         return true;
     }
 
