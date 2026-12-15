@@ -16,5 +16,8 @@ MonoBehaviour:
   _sprite: {fileID: 0}
   _combat:
     _maxHealth: 10
-    _attackWeight: 33
+    _damage: 2
+    _attackWeight: 0
+    _defendWeight: 0
+    _dialogueWeight: 0
   _role: 0
