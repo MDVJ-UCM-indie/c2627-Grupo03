@@ -16,5 +16,13 @@ MonoBehaviour:
   _minPoints: 0
   _maxPoints: 100
   _defaultThreshold: 60
-  _requiredFraction: 0.75
-  _professors: []
+  _requiredFraction: 0.747
+  _professors:
+  - _professor: 0
+    _threshold: 0
+  - _professor: 1
+    _threshold: 0
+  - _professor: 2
+    _threshold: 0
+  - _professor: 3
+    _threshold: 0
