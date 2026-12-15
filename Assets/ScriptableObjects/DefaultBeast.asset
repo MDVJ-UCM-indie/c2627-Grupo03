@@ -16,5 +16,8 @@ MonoBehaviour:
   _sprite: {fileID: 0}
   _combat:
     _maxHealth: 10
+    _damage: 2
     _attackWeight: 33
-  _yarnStartNode: 
+    _defendWeight: 3
+    _dialogueWeight: 3
+  _yarnStartNode: Start
