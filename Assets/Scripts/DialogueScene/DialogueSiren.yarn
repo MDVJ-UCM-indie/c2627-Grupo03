@@ -1,0 +1,75 @@
+title: Siren_Start
+---
+<<declare $heroName = "Hero">>
+<<declare $beastName = "Beast">>
+<<declare $heroRole = "Warrior">>
+{$heroName}: La sirena aparece. Señal de mal augurio. Trae a los ahogados. [select value={$heroRole} Warrior="Los provoca ella." Farmer="Y yo con la cosecha sin recoger." other="" /]
+->  [select value={$heroRole} Warrior="Volved al mar, bestia" Farmer="Marchaos, no queremos problemas" other="Alejaos de la costa, extraña criatura"/]
+    {$beastName}: ¿Y si no quiero?
+    <<if $heroRole == "Warrior">>
+    {$beastName}: Las olas no perdonan.
+    <<elseif $heroRole == "Farmer">>
+    {$beastName}: Solo sois un pobre campesino.
+    <<else>>
+    {$beastName}: Sabes que el mar me protege.
+    <<endif>>
+    -> Tienes razón.
+        <<jump Siren_Fate>>
+    -> He de intentarlo.
+        <<jump Combate>>
+    <<if $heroRole == "Warrior">>
+    -> Sí, si os atravieso.
+        <<jump Combate>>
+    <<endif>>
+    <<if $heroRole == "Farmer">>
+    -> Solo quiero volver a casa.
+        <<jump Siren_Fate>>
+    <<endif>>
+-> -Desenfundar- <<if $heroRole == "Warrior">>
+    {$beastName}: ¿Os atrevéis?
+    {$heroName}: No me das miedo.
+    <<jump Combate>>
+-> -Levantar la horca- <<if $heroRole == "Farmer">>
+    {$beastName}: ¿Con eso pretendéis asustarme?
+    <<jump Combate>>
+-> Peor augurio es mi presencia <<if $heroRole == "Warrior">>
+    {$beastName}: Mi canto es más claro.
+    <<jump Siren_Fate>>
+-> Mi cosecha ya está perdida <<if $heroRole == "Farmer">>
+    {$beastName}: Entonces nada tenéis que perder.
+    <<jump Siren_Fate>>
+-> ¿Qué hacéis aquí?
+    {$beastName}: Anuncio la tormenta.
+    <<jump Siren_Fate>>
+===
+
+title: Siren_Fate
+---
+{$heroName}: ¿Quién se ahogará?
+{$beastName}: Tu hermano.
+-> Os lo he advertido. <<if $heroRole == "Warrior">>
+    <<jump Combate>>
+-> Debe haber algo que hacer.
+    <<if $heroRole == "Warrior">>
+    {$beastName}: Quedaos con él en tierra firme.
+    <<elseif $heroRole == "Farmer">>
+    {$beastName}: Devolved a la tierra lo que le debéis.
+    <<else>>
+    {$beastName}: No hay nada que hacer, pero os dejaré marchar.
+    <<endif>>
+    <<if $heroRole == "Warrior">>
+    -> [select value={$heroRole} Warrior="Lo protegeré." other="" /]
+        <<jump NoInfo>>
+    -> [select value={$heroRole} Warrior="Habrá más batallas." other="" /]
+        <<jump Combate>>
+    <<endif>>
+    <<if $heroRole == "Farmer">>
+    -> Os ofrezco mi cosecha.
+        <<jump Info>>
+    <<endif>>
+    -> Gracias.
+        <<jump Info>>
+-> Sois una horrible bestia. <<if $heroRole == "Warrior">>
+    {$beastName}: Solo soy la mensajera.
+    <<jump NoInfo>>
+===
