@@ -1,0 +1,31 @@
+﻿title: Battle
+---
+<<declare $hero_can_act = true>>
+<<declare $battle_finished = false>>
+<<declare $battle_result_text = "">>
+
+<<if $battle_finished>>
+    Narrador: El combate ha terminado.
+    <<stop>>
+<<endif>>
+
+<<if $hero_can_act>>
+    Narrador: Selecciona una opción
+
+    -> Atacar
+        <<resolve_hero_action "Battle System" "Attack">>
+    -> Defender
+        <<resolve_hero_action "Battle System" "Defend">>
+    -> Hablar
+        <<resolve_hero_action "Battle System" "Talk">>
+<<else>>
+    Narrador: No puedes actuar este turno
+    <<resolve_with_no_hero_action "Battle System">>
+<<endif>>
+
+Narrador: {$battle_result_text}
+
+<<continue_after_results "Battle System">>
+
+<<jump Battle>>
+===
