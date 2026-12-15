@@ -36,8 +36,8 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
     private Vector3 scaleChangeVelocity = new Vector3(0.0f, 0.0f, 2.0f);
     private Transform originalParent;
     private Camera mainCamera;
-
     private bool isCheckingUpClose;
+    private bool isOverSideTable;
 
     private bool TryGetMousePosition(PointerEventData eventData, out Vector3 worldPosition)
     {
@@ -174,7 +174,6 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
         }else{
             SetOutline(false);
         }
-        
     }
 
     private bool AttachToSlot(DropTarget targetSlot)
@@ -205,11 +204,27 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
             spriteRenderer.sortingOrder = originalSortingOrder;
         }
     }
+
+    public bool FragmentOverTable(PointerEventData eventData)
+    {
+        if(!TryGetMousePosition(eventData, out Vector3 point))
+            return false;
+        Collider2D[] hits = Physics2D.OverlapPointAll(point);
+        foreach(Collider2D hit in hits)
+        {
+            if(hit.gameObject == originalParent.gameObject)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public void OnPointerUp(PointerEventData eventData)
     {
         if(!isDragging)
             return;
-        
+        isOverSideTable = FragmentOverTable(eventData);
         RestoreOrder();
         isDragging = false;
 
@@ -258,7 +273,7 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
         if(isDragging)
         {
             transform.position = Vector3.Lerp(transform.position, mousePositionToFollow, Time.deltaTime * followSmoothness);
-        }else if (!isDragging && !attached && returnOnRelease && !isCheckingUpClose){
+        }else if (!isDragging && !attached && returnOnRelease && !isCheckingUpClose  && !isOverSideTable){
             transform.position = Vector3.Lerp(transform.position, originalPosition, Time.deltaTime * returnSpeed);
         }
 
