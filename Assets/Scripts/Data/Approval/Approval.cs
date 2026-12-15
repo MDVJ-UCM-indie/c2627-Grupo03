@@ -1,29 +1,62 @@
-
 using System;
+using UnityEngine;
+
 public class Approval
 {
-    private readonly int[] values = new int[Enum.GetValues(typeof(Professor)).Length];
+    private readonly ApprovalSettings _settings;
+    private readonly int[] _points;
 
-    public void Add(Professor professor, int amount)
+    public Approval(ApprovalSettings settings)
     {
-        values[(int)professor] += amount;
+        _settings = settings;
+        _points = new int[Enum.GetValues(typeof(Professor)).Length];
+        Reset();
     }
 
-    public void AddFrom(Approval other)
+    public int GetPoints(Professor professor)
     {
-        for (int i = 0; i < values.Length; i++)
+        return _points[(int)professor];
+    }
+
+    public void AddPoints(Professor professor, int amount)
+    {
+        int index = (int)professor;
+        _points[index] = Mathf.Clamp(_points[index] + amount, _settings.MinPoints, _settings.MaxPoints);
+    }
+
+    public bool IsApproved(Professor professor)
+    {
+        return GetPoints(professor) >= _settings.GetThreshold(professor);
+    }
+
+    public int ApprovedCount()
+    {
+        int count = 0;
+        foreach (Professor professor in Enum.GetValues(typeof(Professor)))
         {
-            values[i] += other.values[i];
+            if (IsApproved(professor))
+            {
+                count++;
+            }
         }
+        return count;
     }
 
-    public int Get(Professor professor)
+    public int RequiredCount()
     {
-        return values[(int)professor];
+        return Mathf.CeilToInt(_points.Length * _settings.RequiredFraction);
+    }
+
+    public bool HasWon()
+    {
+        return ApprovedCount() >= RequiredCount();
     }
 
     public void Reset()
     {
-        Array.Clear(values, 0, values.Length);
+        for (int i = 0; i < _points.Length; i++)
+        {
+            _points[i] = _settings.StartPoints;
+        }
     }
 }

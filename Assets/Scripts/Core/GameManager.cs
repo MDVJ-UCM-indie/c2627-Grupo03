@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
-    public CareerState Career { get; } = new CareerState();
+    public CareerState Career { get; private set; }
     public LevelState CurrentLevel { get; private set; } = new LevelState();
     public Texture2D LastFrame { get; private set; }
 
@@ -38,6 +38,8 @@ public class GameManager : MonoBehaviour
         }
 
         Instance = this;
+        ApprovalSettings settings = Resources.Load<ApprovalSettings>("ApprovalSettings");
+        Career = new CareerState(settings);
         DontDestroyOnLoad(gameObject);
     }
 
@@ -60,7 +62,7 @@ public class GameManager : MonoBehaviour
         {
             if (SceneManager.GetActiveScene().name == SceneNames.Evaluation)
             {
-                Career.ApplyLevel(CurrentLevel);
+                Career.CompleteLevel();
             }
 
             CurrentLevel = new LevelState();
