@@ -1,0 +1,227 @@
+using UnityEngine;
+using System.Collections.Generic;
+
+public class BattleManager : MonoBehaviour
+{
+    private HeroData heroData;
+    private BeastData beastData;
+    private BeastAI beastAI;
+
+    private CombatantState hero;
+    private CombatantState beast;
+
+    private BattleHistory battleHistory;
+    private BattleResolver battleResolver;
+
+    private BattlePhase currentPhase = BattlePhase.Finished;
+    private bool battleEndReached; // Checks if an end condition has been reached (either combatant is dead or peaceful turn limit reached)
+    public bool IsBattleFinished => currentPhase == BattlePhase.Finished; // Checks if the manager has reached the Finished phase, which indicates that the battle has concluded and no further actions can be taken.
+    public bool CanHeroAct => currentPhase == BattlePhase.WaitingForHeroAction;
+
+    public void Initialize(HeroData hData, BeastData bData, BeastAI bAI)
+    {
+        if (currentPhase != BattlePhase.Finished)
+        {
+            Debug.LogWarning("Cannot initialize battle: battle is already in progress.");
+            return;
+        }
+
+        if (hData == null || bData == null || bAI == null)
+        {
+            Debug.LogError("Cannot initialize battle: missing combatant data.");
+            return;
+        }
+
+        heroData = hData;
+        beastData = bData;
+        beastAI = bAI;
+        hero = new CombatantState(CombatantType.Hero, heroData.Combat.MaxHealth, heroData.Combat.Damage);
+        beast = new CombatantState(CombatantType.Beast, beastData.Combat.MaxHealth, beastData.Combat.Damage);
+        battleHistory = new BattleHistory();
+        battleResolver = new BattleResolver(battleHistory);
+        battleEndReached = false;
+        currentPhase = BattlePhase.Initializing;
+        ChangePhase(BattlePhase.WaitingForHeroAction);
+    }
+
+    // This method is called when the hero selects an action. It resolves the turn and returns the result.
+    public BattleResult SelectHeroAction(BattleAction action)
+    {
+        if (currentPhase != BattlePhase.WaitingForHeroAction)
+        {
+            Debug.LogWarning("Cannot select hero action: not in the correct phase.");
+            return null;
+        }
+        
+        ChangePhase(BattlePhase.ResolvingTurn);
+        return ResolveBattleTurn(action);
+    }
+
+    // This method is called when the hero has lost their turn and the battle needs to be resolved without a hero action.
+    public BattleResult NoHeroAction()
+    {
+        if (currentPhase != BattlePhase.WaitingForForcedTurn)
+        {
+            Debug.LogWarning("Cannot resolve turn with no hero action: not in the correct phase.");
+            return null;
+        }
+
+        if (!hero.turnLost)
+        {
+            Debug.LogWarning("Cannot resolve turn with no hero action: hero has not lost their turn.");
+            return null;
+        }
+
+        ChangePhase(BattlePhase.ResolvingTurn);
+        return ResolveBattleTurn(null);
+    }
+
+    // This method is called when the results of the turn have been presented and the battle needs to proceed to the next phase.
+    public void OnResultsPresented()
+    {
+        if (currentPhase != BattlePhase.PresentingResults)
+        {
+            Debug.LogWarning("Cannot proceed after results: not in the correct phase.");
+            return;
+        }
+
+        if (battleEndReached)
+        {
+            ChangePhase(BattlePhase.Finished);
+        }
+        else if (hero.turnLost)
+        {
+            ChangePhase(BattlePhase.WaitingForForcedTurn);
+        }
+        else
+        {
+            ChangePhase(BattlePhase.WaitingForHeroAction);
+        }
+    }
+
+    // This method resolves the turn based on the selected hero action and the beast's action, and returns the result of the turn.
+    private BattleResult ResolveBattleTurn(BattleAction? selectedHeroAction)
+    {
+        // Capture active effects at the start of the turn for both combatants
+        List<TemporaryEffect> heroEffects = hero.GetEffectsSnapshot();
+        List<TemporaryEffect> beastEffects = beast.GetEffectsSnapshot();
+
+        // Capture and consume previous lost turns
+        bool heroLostTurn = hero.turnLost;
+        bool beastLostTurn = beast.turnLost;
+
+        if (heroLostTurn)
+            hero.ConsumeLostTurn();
+        if (beastLostTurn)
+            beast.ConsumeLostTurn();
+
+        // Determine actions
+        BattleAction? heroAction = heroLostTurn ? null : selectedHeroAction;
+
+        BattleAction? beastAction = null;
+
+        if(!beastLostTurn)
+        {
+            if (heroLostTurn)
+            {
+                beastAction = beastData.ForcedBattleAction;
+            } 
+            else
+            {
+                beastAction = beastAI.GetAction();
+            }
+        }
+
+        // Resolve the turn
+        BattleResult result = battleResolver.ResolveTurn(hero, beast, heroAction, beastAction);
+
+        // Consume effects that existed at the start of the turn
+        hero.EndTurn(heroEffects);
+        beast.EndTurn(beastEffects);
+
+        // Update peaceful turns counter based on the result of the turn
+        UpdatePeacefulTurns(result);
+
+        // Check if the battle has ended
+        battleEndReached = CheckBattleEnd(result);
+
+        // Present results
+        ChangePhase(BattlePhase.PresentingResults);
+
+        return result;
+    }
+
+    // ----------------
+    // Helper functions
+    // ----------------
+
+    private void UpdatePeacefulTurns(BattleResult result)
+    {
+        bool damageOccurred = false;
+
+        foreach(BattleEvent battleEvent in result.battleEvents)
+        {
+            if(battleEvent.eventType == BattleEventType.DamageReceived)
+            {
+                damageOccurred = true;
+                break;
+            }
+        }
+
+        if (damageOccurred)
+        {
+            battleHistory.ResetPeacefulTurns();
+        }
+        else
+        {
+            battleHistory.RegisterPeacefulTurn();
+        }
+    }
+
+    private bool CheckBattleEnd(BattleResult result)
+    {
+        if (hero.isDead)
+        {
+            result.AddBattleEvent(new BattleEvent(
+                BattleEventType.HeroDeath,
+                hero.combatantType,
+                0,
+                0
+            ));
+        }
+
+        if (beast.isDead)
+        {
+            result.AddBattleEvent(new BattleEvent(
+                BattleEventType.BeastDeath,
+                beast.combatantType,
+                0,
+                0
+            ));
+        }
+
+        if (hero.isDead || beast.isDead)
+        {
+            return true;
+        }
+
+        if (battleHistory.HasReachedPeacefulTurnLimit())
+        {
+            result.AddBattleEvent(new BattleEvent(
+                BattleEventType.PeacefulEnding,
+                CombatantType.Beast,
+                0,
+                0
+            ));
+
+            return true;
+        }
+
+        return false;
+    }
+
+    private void ChangePhase(BattlePhase newPhase)
+    {
+        currentPhase = newPhase;
+    }
+}

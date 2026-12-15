@@ -17,7 +17,8 @@ MonoBehaviour:
   _combat:
     _maxHealth: 10
     _damage: 2
-    _attackWeight: 33
+    _attackWeight: 3
     _defendWeight: 3
     _dialogueWeight: 3
-  _yarnStartNode: Start
+  _yarnStartNode: UrcoStart
+  _forcedBattleAction: 0

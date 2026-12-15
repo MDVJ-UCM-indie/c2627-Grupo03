@@ -1,4 +1,4 @@
-﻿title: Start
+﻿title: UrcoStart
 position: -577,-55
 ---
 <<declare $heroType = "Warrior">>
@@ -74,4 +74,6 @@ title: Combate
 position: -197,143
 ---
 Narrador: Comienza el combate.
+<<start_battle "Battle System">>
+<<jump Battle>>
 ===
