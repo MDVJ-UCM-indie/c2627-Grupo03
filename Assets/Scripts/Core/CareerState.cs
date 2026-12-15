@@ -1,16 +1,17 @@
 public class CareerState
 {
-    public Approval Approval { get; } = new Approval();
+    public Approval Approval { get; private set; }
     public int LevelsCompleted { get; private set; }
 
-    public void ApplyLevel(LevelState level)
+    public CareerState(ApprovalSettings settings)
     {
-        Approval.AddFrom(level.Approval);
-        LevelsCompleted++;
-    }
-    public void Reset()
-    {
-        Approval.Reset();
+        Approval = new Approval(settings);
         LevelsCompleted = 0;
+    }
+
+    public void CompleteLevel()
+    {
+        LevelsCompleted++;
+        Approval.Reset();
     }
 }

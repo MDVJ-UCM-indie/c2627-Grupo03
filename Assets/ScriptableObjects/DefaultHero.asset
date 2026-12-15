@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa344baa3b6bf4a4ea39f245933cb587, type: 3}
   m_Name: DefaultHero
   m_EditorClassIdentifier: Assembly-CSharp::HeroData
-  _displayName: Warrior
+  _displayName: Biriato el guerrero
   _sprite: {fileID: 21300000, guid: 761d75ec512b748429d14b1d6434199d, type: 3}
   _combat:
     _maxHealth: 10

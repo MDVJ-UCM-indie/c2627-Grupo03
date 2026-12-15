@@ -20,4 +20,4 @@ MonoBehaviour:
     _attackWeight: 33
     _defendWeight: 3
     _dialogueWeight: 3
-  _yarnStartNode: 
+  _yarnStartNode: Start
