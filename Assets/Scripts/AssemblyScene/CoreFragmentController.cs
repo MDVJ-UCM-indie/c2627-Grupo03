@@ -29,7 +29,7 @@ public class CoreFragmentController : MonoBehaviour
         }
         return false;
     }
-
+    public bool CheckSlotsFilled() {return slotsFilled();}
     public void OnSlotFilled()
     {
         if(slotsFilled())
@@ -55,7 +55,6 @@ public class CoreFragmentController : MonoBehaviour
             }
             GameManager.Instance.CurrentLevel.SelectCharacters(heroToSet, beastToSet);
             onCoreFragmentFull.Invoke(this);
-            //Code to set up to prepare de scene change
         }
     }
 

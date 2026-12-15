@@ -33,6 +33,7 @@ public class AssemblyTypeWriter : MonoBehaviour
             textComponent.maxVisibleCharacters = charsShown;
             yield return null;
         }
-        //myPanel.SetActive(false);
+        yield return new WaitForSeconds(1);
+        myPanel.SetActive(false);
     }
 }

@@ -37,6 +37,7 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
     private Transform originalParent;
     private Camera mainCamera;
 
+    private bool isCheckingUpClose;
 
     private bool TryGetMousePosition(PointerEventData eventData, out Vector3 worldPosition)
     {
@@ -74,22 +75,43 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
         }
     }
 
+    public void CheckFragmentUpClose()
+    {
+        isCheckingUpClose = true;
+        transform.position = new Vector3(0.0f, 0.0f, transform.position.z);
+        transform.localScale = new Vector3(5.0f, 5.0f, transform.localScale.z);
+    }
+
+    public void UncheckFragment()
+    {
+        isCheckingUpClose = false;
+        transform.position = originalPosition;
+        transform.localScale = originalScale;
+    }
     public void OnPointerDown(PointerEventData eventData)
     {
-        if (!TryGetMousePosition(eventData, out Vector3 mouseWorldPos))
-            return;
-        MoveToFront();
-        if(attached)
+        if(eventData.button == PointerEventData.InputButton.Left && !isCheckingUpClose)
         {
-            DetachFromSlot();
-            
-        }
-        newScale = new Vector3(originalScale.x * sizeMult, originalScale.y * sizeMult, originalScale.z);
-        needScaleChange = true;
+            if (!TryGetMousePosition(eventData, out Vector3 mouseWorldPos))
+                return;
+            MoveToFront();
+            if(attached)
+            {
+                DetachFromSlot();
+            }
+            newScale = new Vector3(originalScale.x * sizeMult, originalScale.y * sizeMult, originalScale.z);
+            needScaleChange = true;
 
-        grabOffset = transform.position - mouseWorldPos;
-        setMousePositionToFollow(mouseWorldPos);
-        isDragging = true;
+            grabOffset = transform.position - mouseWorldPos;
+            setMousePositionToFollow(mouseWorldPos);
+            isDragging = true;
+        }else if(eventData.button == PointerEventData.InputButton.Right)
+        {
+            if (!isCheckingUpClose)
+                CheckFragmentUpClose();
+            else
+                UncheckFragment();
+        }
     }
 
     private static long SortingValue(Collider2D collider)
@@ -218,6 +240,7 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
 
         isDragging = false;
         attached = false;
+        isCheckingUpClose = false;
         spriteRenderer = GetComponent<SpriteRenderer>();
         mainCamera = mainCamera = Camera.main;
         originalScale = transform.localScale;
@@ -235,7 +258,7 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
         if(isDragging)
         {
             transform.position = Vector3.Lerp(transform.position, mousePositionToFollow, Time.deltaTime * followSmoothness);
-        }else if (!isDragging && !attached && returnOnRelease){
+        }else if (!isDragging && !attached && returnOnRelease && !isCheckingUpClose){
             transform.position = Vector3.Lerp(transform.position, originalPosition, Time.deltaTime * returnSpeed);
         }
 

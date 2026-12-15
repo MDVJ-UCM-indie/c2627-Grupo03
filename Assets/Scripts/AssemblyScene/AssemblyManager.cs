@@ -8,7 +8,7 @@ public class AssemblyManager : MonoBehaviour
     public GameObject textPanel;
     public TMP_Text panelText;
     public Button interpretButton;
-
+    public CoreFragmentController coreFragment;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -18,7 +18,8 @@ public class AssemblyManager : MonoBehaviour
 
     public void onFragment()
     {
-        panelText.GetComponent<AssemblyTypeWriter>().PlayTypeWriter("Fragmento colocado");
+        if(!coreFragment.CheckSlotsFilled())
+            panelText.GetComponent<AssemblyTypeWriter>().PlayTypeWriter("Fragmento colocado");
     }
 
     public void onAllFragments()

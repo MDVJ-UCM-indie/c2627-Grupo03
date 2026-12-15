@@ -765,6 +765,7 @@ MonoBehaviour:
   textPanel: {fileID: 728640757}
   panelText: {fileID: 252866320}
   interpretButton: {fileID: 1630563452}
+  coreFragment: {fileID: 453406060}
 --- !u!1 &565324065
 GameObject:
   m_ObjectHideFlags: 0
