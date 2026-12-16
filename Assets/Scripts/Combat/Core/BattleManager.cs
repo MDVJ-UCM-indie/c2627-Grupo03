@@ -3,6 +3,9 @@ using System.Collections.Generic;
 
 public class BattleManager : MonoBehaviour
 {
+    [SerializeField] private HeroData _testHero;
+    [SerializeField] private BeastData _testBeast;
+
     private HeroData heroData;
     private BeastData beastData;
     private BeastAI beastAI;
@@ -15,31 +18,78 @@ public class BattleManager : MonoBehaviour
 
     private BattlePhase currentPhase = BattlePhase.Finished;
     private bool battleEndReached; // Checks if an end condition has been reached (either combatant is dead or peaceful turn limit reached)
+    private bool started;
     public bool IsBattleFinished => currentPhase == BattlePhase.Finished; // Checks if the manager has reached the Finished phase, which indicates that the battle has concluded and no further actions can be taken.
     public bool CanHeroAct => currentPhase == BattlePhase.WaitingForHeroAction;
 
-    public void Initialize(HeroData hData, BeastData bData, BeastAI bAI)
+
+    public void Prepare()
     {
-        if (currentPhase != BattlePhase.Finished)
+        LevelState level = GameManager.Instance.CurrentLevel;
+        HeroData hData = level.SelectedHero != null ? level.SelectedHero : _testHero;
+        BeastData bData = level.SelectedBeast != null ? level.SelectedBeast : _testBeast;
+
+        if (started && currentPhase != BattlePhase.Finished)
         {
-            Debug.LogWarning("Cannot initialize battle: battle is already in progress.");
+            Debug.LogWarning("Cannot prepare battle: battle is already in progress.");
             return;
         }
 
-        if (hData == null || bData == null || bAI == null)
+        if (hData == null || bData == null)
         {
-            Debug.LogError("Cannot initialize battle: missing combatant data.");
+            Debug.LogError("Cannot prepare battle: missing combatant data.");
             return;
         }
 
         heroData = hData;
         beastData = bData;
-        beastAI = bAI;
+        beastAI = new BeastAI(beastData.Combat);
         hero = new CombatantState(CombatantType.Hero, heroData.Combat.MaxHealth, heroData.Combat.Damage);
         beast = new CombatantState(CombatantType.Beast, beastData.Combat.MaxHealth, beastData.Combat.Damage);
         battleHistory = new BattleHistory();
         battleResolver = new BattleResolver(battleHistory);
         battleEndReached = false;
+        started = false;
+        currentPhase = BattlePhase.Finished;
+    }
+
+    public void ModifyBeastWeight(BattleAction action, int amount)
+    {
+        if (beastAI == null)
+        {
+            Debug.LogWarning("Battle not prepared. Cannot modify beast weight.");
+            return;
+        }
+
+        switch (action)
+        {
+            case BattleAction.Attack:
+                beastAI.ModifyAttackWeight(amount);
+                break;
+            case BattleAction.Defend:
+                beastAI.ModifyDefendWeight(amount);
+                break;
+            case BattleAction.Talk:
+                beastAI.ModifyTalkWeight(amount);
+                break;
+        }
+    }
+
+    public void StartBattle()
+    {
+        if (hero == null || beast == null)
+        {
+            Debug.LogError("Cannot start battle: Prepare was not called.");
+            return;
+        }
+
+        if (started)
+        {
+            Debug.LogWarning("Cannot start battle: it already started.");
+            return;
+        }
+
+        started = true;
         currentPhase = BattlePhase.Initializing;
         ChangePhase(BattlePhase.WaitingForHeroAction);
     }
@@ -52,7 +102,7 @@ public class BattleManager : MonoBehaviour
             Debug.LogWarning("Cannot select hero action: not in the correct phase.");
             return null;
         }
-        
+
         ChangePhase(BattlePhase.ResolvingTurn);
         return ResolveBattleTurn(action);
     }
@@ -120,12 +170,12 @@ public class BattleManager : MonoBehaviour
 
         BattleAction? beastAction = null;
 
-        if(!beastLostTurn)
+        if (!beastLostTurn)
         {
             if (heroLostTurn)
             {
                 beastAction = beastData.ForcedBattleAction;
-            } 
+            }
             else
             {
                 beastAction = beastAI.GetAction();
@@ -159,9 +209,9 @@ public class BattleManager : MonoBehaviour
     {
         bool damageOccurred = false;
 
-        foreach(BattleEvent battleEvent in result.battleEvents)
+        foreach (BattleEvent battleEvent in result.battleEvents)
         {
-            if(battleEvent.eventType == BattleEventType.DamageReceived)
+            if (battleEvent.eventType == BattleEventType.DamageReceived)
             {
                 damageOccurred = true;
                 break;

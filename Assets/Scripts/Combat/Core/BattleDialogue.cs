@@ -7,25 +7,17 @@ public class BattleDialogue : MonoBehaviour
 {
     [SerializeField] private DialogueRunner _dialogueRunner;
     [SerializeField] private BattleManager _battleManager;
-    [SerializeField] private BattleSetup _battleSetup;
-
-    private BeastAI beastAI;
-
-    public void SetBeastAI(BeastAI ai)
-    {
-        beastAI = ai;
-    }
 
     [YarnCommand("start_battle")]
     public void StartBattle()
     {
-        if (_battleSetup == null)
+        if (_battleManager == null)
         {
-            Debug.LogError("BattleSetup reference is missing.");
+            Debug.LogError("BattleManager reference is missing.");
             return;
         }
 
-        _battleSetup.StartBattle();
+        _battleManager.StartBattle();
     }
 
     // BeastAI weights modification commands
@@ -33,40 +25,19 @@ public class BattleDialogue : MonoBehaviour
     [YarnCommand("modify_beast_attack_weight")]
     public void ModifyBeastAttackWeight(int weight)
     {
-        if (beastAI != null)
-        {
-            beastAI.ModifyAttackWeight(weight);
-        }
-        else
-        {
-            Debug.LogWarning("BeastAI reference is not set. Cannot modify attack weight.");
-        }
+        _battleManager.ModifyBeastWeight(BattleAction.Attack, weight);
     }
 
     [YarnCommand("modify_beast_defend_weight")]
     public void ModifyBeastDefendWeight(int weight)
     {
-        if (beastAI != null)
-        {
-            beastAI.ModifyDefendWeight(weight);
-        }
-        else
-        {
-            Debug.LogWarning("BeastAI reference is not set. Cannot modify defend weight.");
-        }
+        _battleManager.ModifyBeastWeight(BattleAction.Defend, weight);
     }
 
     [YarnCommand("modify_beast_talk_weight")]
     public void ModifyBeastTalkWeight(int weight)
     {
-        if (beastAI != null)
-        {
-            beastAI.ModifyTalkWeight(weight);
-        }
-        else
-        {
-            Debug.LogWarning("BeastAI reference is not set. Cannot modify talk weight.");
-        }
+        _battleManager.ModifyBeastWeight(BattleAction.Talk, weight);
     }
 
     // Battle commands
@@ -113,7 +84,7 @@ public class BattleDialogue : MonoBehaviour
         ShowBattleResult(result);
         yield break;
     }
-    
+
     [YarnCommand("continue_after_results")]
     public IEnumerator ContinueAfterResults()
     {
@@ -179,7 +150,7 @@ public class BattleDialogue : MonoBehaviour
         {
             text.Append("No ocurrió nada en la batalla.");
         }
-        
+
         SetYarnVariable("$battle_result_text", text.ToString());
     }
 
@@ -187,7 +158,7 @@ public class BattleDialogue : MonoBehaviour
     {
         string combatant = battleEvent.target.ToString();
 
-        switch(battleEvent.eventType)
+        switch (battleEvent.eventType)
         {
             case BattleEventType.DamageReceived:
                 return $"{combatant} recibió {battleEvent.value} puntos de daño.";
