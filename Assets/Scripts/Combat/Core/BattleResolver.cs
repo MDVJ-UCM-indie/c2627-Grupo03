@@ -74,7 +74,9 @@ public class BattleResolver
 
                 battleResult.AddBattleEvent(new BattleEvent(
                     BattleEventType.DamageReceived,
+                    actor.combatantType,
                     target.combatantType,
+                    BattleAction.None,
                     actor.currentDMG,
                     0
                 ));
@@ -87,7 +89,9 @@ public class BattleResolver
 
                 battleResult.AddBattleEvent(new BattleEvent(
                     BattleEventType.StatsDebuffed,
+                    actor.combatantType,
                     target.combatantType,
+                    BattleAction.None,
                     -1,
                     1
                 ));
@@ -101,9 +105,12 @@ public class BattleResolver
         hero.ApplyDamage(beast.currentDMG);
         beast.ApplyDamage(hero.currentDMG);
 
+
         battleResult.AddBattleEvent(new BattleEvent(
             BattleEventType.DamageReceived,
             hero.combatantType,
+            beast.combatantType,
+            BattleAction.None,
             beast.currentDMG,
             0
         ));
@@ -111,6 +118,8 @@ public class BattleResolver
         battleResult.AddBattleEvent(new BattleEvent(
             BattleEventType.DamageReceived,
             beast.combatantType,
+            hero.combatantType,
+            BattleAction.None,
             hero.currentDMG,
             0
         ));
@@ -121,6 +130,8 @@ public class BattleResolver
         battleResult.AddBattleEvent(new BattleEvent(
             BattleEventType.AttackBlocked,
             defender.combatantType,
+            attacker.combatantType,
+            BattleAction.None,
             0,
             0
         ));
@@ -132,7 +143,9 @@ public class BattleResolver
 
         battleResult.AddBattleEvent(new BattleEvent(
             BattleEventType.DamageReceived,
+            attacker.combatantType,
             talker.combatantType,
+            BattleAction.None,
             attacker.currentDMG,
             0
         ));
@@ -146,13 +159,17 @@ public class BattleResolver
         battleResult.AddBattleEvent(new BattleEvent(
             BattleEventType.TurnLost,
             defender.combatantType,
+            CombatantType.None,
+            BattleAction.None,
             0,
             0
         ));
 
         battleResult.AddBattleEvent(new BattleEvent(
             BattleEventType.StatsDebuffed,
+            talker.combatantType,
             defender.combatantType,
+            BattleAction.None,
             -1,
             2
         ));
@@ -171,6 +188,8 @@ public class BattleResolver
                 battleResult.AddBattleEvent(new BattleEvent(
                     BattleEventType.TurnLost,
                     attacker.combatantType,
+                    CombatantType.None,
+                    BattleAction.None,
                     0,
                     0
                 ));
