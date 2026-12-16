@@ -7,4 +7,7 @@
 <<declare $hero_can_act = false>>
 <<declare $battle_finished = false>>
 <<declare $battle_result_text = "">>
+<<declare $battle_state_text = "">>
+<<declare $hero_action = "">>
+<<declare $beast_action = "">>
 ===
