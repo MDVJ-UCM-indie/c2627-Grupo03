@@ -1,0 +1,10 @@
+﻿title: Declarations
+---
+<<declare $heroName = "Hero">>
+<<declare $beastName = "Beast">>
+<<declare $heroRole = "Warrior">>
+<<declare $heroRoleName = "">>
+<<declare $hero_can_act = false>>
+<<declare $battle_finished = false>>
+<<declare $battle_result_text = "">>
+===

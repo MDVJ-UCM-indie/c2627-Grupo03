@@ -1,8 +1,5 @@
 ﻿title: Battle
 ---
-<<declare $hero_can_act = true>>
-<<declare $battle_finished = false>>
-<<declare $battle_result_text = "">>
 
 <<if $battle_finished>>
     Narrador: El combate ha terminado.
