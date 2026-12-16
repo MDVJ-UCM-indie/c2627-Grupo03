@@ -1,5 +1,6 @@
 public enum CombatantType
 {
     Hero,
-    Beast
+    Beast,
+    None
 }
