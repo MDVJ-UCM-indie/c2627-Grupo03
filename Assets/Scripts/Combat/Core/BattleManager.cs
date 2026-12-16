@@ -12,6 +12,7 @@ public class BattleManager : MonoBehaviour
 
     private BattleHistory battleHistory;
     private BattleResolver battleResolver;
+    private BattleTurn preparedTurn;
 
     private BattlePhase currentPhase = BattlePhase.Finished;
     private bool battleEndReached; // Checks if an end condition has been reached (either combatant is dead or peaceful turn limit reached)
@@ -39,41 +40,90 @@ public class BattleManager : MonoBehaviour
         beast = new CombatantState(CombatantType.Beast, beastData.Combat.MaxHealth, beastData.Combat.Damage);
         battleHistory = new BattleHistory();
         battleResolver = new BattleResolver(battleHistory);
+        preparedTurn = null;
         battleEndReached = false;
         currentPhase = BattlePhase.Initializing;
-        ChangePhase(BattlePhase.WaitingForHeroAction);
+        ChangePhase(BattlePhase.PresentingBattleState);
     }
 
-    // This method is called when the hero selects an action. It resolves the turn and returns the result.
-    public BattleResult SelectHeroAction(BattleAction action)
+    public BattleStateSnapshot GetCurrentBattleState()
+    {
+        if (currentPhase != BattlePhase.PresentingBattleState)
+        {
+            Debug.LogWarning("Cannot get battle state: not in the correct phase.");
+            return null;
+        }
+
+        return new BattleStateSnapshot(hero, beast);
+    }
+
+    public void OnBattleStatePresented()
+    {
+        if (currentPhase != BattlePhase.PresentingBattleState)
+        {
+            Debug.LogWarning("Cannot proceed after presenting battle state: not in the correct phase.");
+            return;
+        }
+
+        if (hero.turnLost)
+        {
+            ChangePhase(BattlePhase.WaitingForForcedTurn);
+        }
+        else
+        {
+            ChangePhase(BattlePhase.WaitingForHeroAction);
+        }
+    }
+
+    public BattleTurn PrepareBattleTurn(BattleAction action)
     {
         if (currentPhase != BattlePhase.WaitingForHeroAction)
         {
-            Debug.LogWarning("Cannot select hero action: not in the correct phase.");
+            Debug.LogWarning("Cannot prepare battle turn: not in the correct phase.");
             return null;
         }
-        
-        ChangePhase(BattlePhase.ResolvingTurn);
-        return ResolveBattleTurn(action);
+
+        return PrepareTurn(action);
     }
 
-    // This method is called when the hero has lost their turn and the battle needs to be resolved without a hero action.
-    public BattleResult NoHeroAction()
+    public BattleTurn PrepareForcedTurn()
     {
         if (currentPhase != BattlePhase.WaitingForForcedTurn)
         {
-            Debug.LogWarning("Cannot resolve turn with no hero action: not in the correct phase.");
+            Debug.LogWarning("Cannot prepare forced turn: not in the correct phase.");
             return null;
         }
 
         if (!hero.turnLost)
         {
-            Debug.LogWarning("Cannot resolve turn with no hero action: hero has not lost their turn.");
+            Debug.LogWarning("Cannot prepare forced turn: hero has not lost their turn.");
+            return null;
+        }
+
+        return PrepareTurn(null);
+    }
+
+    public BattleResult ResolvePreparedTurn()
+    {
+        if (currentPhase != BattlePhase.PresentingActions)
+        {
+            Debug.LogWarning("Cannot resolve battle turn: not in the correct phase.");
+            return null;
+        }
+
+        if (preparedTurn == null)
+        {
+            Debug.LogWarning("Cannot resolve battle turn: no prepared turn.");
             return null;
         }
 
         ChangePhase(BattlePhase.ResolvingTurn);
-        return ResolveBattleTurn(null);
+
+        BattleResult result = ResolveBattleTurn(preparedTurn.heroAction, preparedTurn.beastAction);
+
+        preparedTurn = null;
+
+        return result;
     }
 
     // This method is called when the results of the turn have been presented and the battle needs to proceed to the next phase.
@@ -89,48 +139,57 @@ public class BattleManager : MonoBehaviour
         {
             ChangePhase(BattlePhase.Finished);
         }
-        else if (hero.turnLost)
-        {
-            ChangePhase(BattlePhase.WaitingForForcedTurn);
-        }
         else
         {
-            ChangePhase(BattlePhase.WaitingForHeroAction);
+            ChangePhase(BattlePhase.PresentingBattleState);
         }
     }
 
-    // This method resolves the turn based on the selected hero action and the beast's action, and returns the result of the turn.
-    private BattleResult ResolveBattleTurn(BattleAction? selectedHeroAction)
+    private BattleTurn PrepareTurn(BattleAction? selectedHeroAction)
     {
-        // Capture active effects at the start of the turn for both combatants
-        List<TemporaryEffect> heroEffects = hero.GetEffectsSnapshot();
-        List<TemporaryEffect> beastEffects = beast.GetEffectsSnapshot();
-
-        // Capture and consume previous lost turns
+        // Capture and consume lost turns
         bool heroLostTurn = hero.turnLost;
         bool beastLostTurn = beast.turnLost;
 
         if (heroLostTurn)
+        {
             hero.ConsumeLostTurn();
+        }
+
         if (beastLostTurn)
+        {
             beast.ConsumeLostTurn();
+        }
 
         // Determine actions
         BattleAction? heroAction = heroLostTurn ? null : selectedHeroAction;
-
         BattleAction? beastAction = null;
 
-        if(!beastLostTurn)
+        if (!beastLostTurn)
         {
             if (heroLostTurn)
             {
                 beastAction = beastData.ForcedBattleAction;
-            } 
+            }
             else
             {
                 beastAction = beastAI.GetAction();
             }
         }
+
+        preparedTurn = new BattleTurn(heroAction, beastAction);
+
+        ChangePhase(BattlePhase.PresentingActions);
+
+        return preparedTurn;
+    }
+
+    // This method resolves the turn based on the selected hero action and the beast's action, and returns the result of the turn.
+    private BattleResult ResolveBattleTurn(BattleAction? heroAction, BattleAction? beastAction)
+    {
+        // Capture active effects at the start of the turn for both combatants
+        List<TemporaryEffect> heroEffects = hero.GetEffectsSnapshot();
+        List<TemporaryEffect> beastEffects = beast.GetEffectsSnapshot();
 
         // Resolve the turn
         BattleResult result = battleResolver.ResolveTurn(hero, beast, heroAction, beastAction);
@@ -184,7 +243,9 @@ public class BattleManager : MonoBehaviour
         {
             result.AddBattleEvent(new BattleEvent(
                 BattleEventType.HeroDeath,
+                CombatantType.None,
                 hero.combatantType,
+                BattleAction.None,
                 0,
                 0
             ));
@@ -194,7 +255,9 @@ public class BattleManager : MonoBehaviour
         {
             result.AddBattleEvent(new BattleEvent(
                 BattleEventType.BeastDeath,
+                CombatantType.None,
                 beast.combatantType,
+                BattleAction.None,
                 0,
                 0
             ));
@@ -209,7 +272,9 @@ public class BattleManager : MonoBehaviour
         {
             result.AddBattleEvent(new BattleEvent(
                 BattleEventType.PeacefulEnding,
-                CombatantType.Beast,
+                CombatantType.None,
+                CombatantType.None,
+                BattleAction.None,
                 0,
                 0
             ));
