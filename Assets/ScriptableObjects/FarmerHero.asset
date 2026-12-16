@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa344baa3b6bf4a4ea39f245933cb587, type: 3}
   m_Name: FarmerHero
   m_EditorClassIdentifier: Assembly-CSharp::HeroData
-  _displayName: Obdulio el granjero
+  _displayName: Obdulio
   _sprite: {fileID: 0}
   _combat:
     _maxHealth: 10
@@ -21,3 +21,4 @@ MonoBehaviour:
     _defendWeight: 3
     _dialogueWeight: 3
   _role: 1
+  _roleDisplayName: granjero
