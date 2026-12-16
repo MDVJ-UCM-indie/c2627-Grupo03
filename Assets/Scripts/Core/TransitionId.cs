@@ -1,0 +1,1 @@
+public enum TransitionId { None, Intro, ToDialogue, ToEvaluation, EndDay }
