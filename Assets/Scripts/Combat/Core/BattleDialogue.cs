@@ -7,18 +7,7 @@ public class BattleDialogue : MonoBehaviour
 {
     [SerializeField] private DialogueRunner _dialogueRunner;
     [SerializeField] private BattleManager _battleManager;
-
-    [YarnCommand("start_battle")]
-    public void StartBattle()
-    {
-        if (_battleManager == null)
-        {
-            Debug.LogError("BattleManager reference is missing.");
-            return;
-        }
-
-        _battleManager.StartBattle();
-    }
+    [SerializeField] private BattlePresentation _battlePresentation;
 
     // BeastAI weights modification commands
 
@@ -42,56 +31,113 @@ public class BattleDialogue : MonoBehaviour
 
     // Battle commands
 
-    [YarnCommand("resolve_hero_action")]
-    public IEnumerator ResolveHeroAction(string action)
+    [YarnCommand("start_battle")]
+    public void StartBattle()
+    {
+        if (_battleManager == null)
+        {
+            Debug.LogError("BattleManager reference is missing.");
+            return;
+        }
+
+        _battleManager.StartBattle();
+    }
+
+    [YarnCommand("present_battle_state")]
+    public void PresentBattleState()
     {
         if (_battleManager == null)
         {
             Debug.LogError("BattleManager reference is not set in BattleDialogue.");
-            yield break;
+            return;
+        }
+        BattleStateSnapshot snapshot = _battleManager.GetCurrentBattleState();
+
+        if (snapshot == null)
+        {
+            Debug.LogWarning("BattleManager returned a null battle state snapshot.");
+            return;
+        }
+
+        string formattedState = FormatBattleState(snapshot);
+        SetYarnVariable("$battle_state_text", formattedState);
+    }
+
+    [YarnCommand("battle_state_presented")]
+    public void BattleStatePresented()
+    {
+        if (_battleManager == null)
+        {
+            Debug.LogError("BattleManager reference is not set in BattleDialogue.");
+            return;
+        }
+        _battleManager.OnBattleStatePresented();
+
+        SetYarnVariable("$hero_can_act", _battleManager.CanHeroAct);
+    }
+
+    [YarnCommand("prepare_hero_action")]
+    public void PrepareHeroAction(string action)
+    {
+        if (_battleManager == null)
+        {
+            Debug.LogError("BattleManager reference is not set in BattleDialogue.");
+            return;
+
         }
 
         if (!TryParseBattleAction(action, out BattleAction parsedAction))
         {
             Debug.LogWarning($"Unknown battle action: {action}");
-            yield break;
+            return;
         }
 
-        BattleResult result = _battleManager.SelectHeroAction(parsedAction);
+        BattleTurn turn = _battleManager.PrepareBattleTurn(parsedAction);
 
-        ShowBattleResult(result);
+        ShowPreparedActions(turn);
 
-        yield break;
+        return;
     }
 
-    [YarnCommand("resolve_with_no_hero_action")]
-    public IEnumerator ResolveWithNoHeroAction()
+    [YarnCommand("prepare_with_no_hero_action")]
+    public void PrepareWithNoHeroAction()
     {
         if (_battleManager == null)
         {
             Debug.LogError("BattleManager reference is not set in BattleDialogue.");
-            yield break;
+            return;
         }
 
-        BattleResult result = _battleManager.NoHeroAction();
+        BattleTurn turn = _battleManager.PrepareForcedTurn();
 
-        if (result == null)
+        ShowPreparedActions(turn);
+
+        return;
+    }
+
+    [YarnCommand("resolve_turn")]
+    public void ResolveTurn()
+    {
+        if (_battleManager == null)
         {
-            Debug.LogWarning("Expected an automatic battle result, but BattleManager returned null.");
-            yield break;
+            Debug.LogError("BattleManager reference is not set in BattleDialogue.");
+            return;
         }
+
+        BattleResult result = _battleManager.ResolvePreparedTurn();
 
         ShowBattleResult(result);
-        yield break;
+
+        return;
     }
 
     [YarnCommand("continue_after_results")]
-    public IEnumerator ContinueAfterResults()
+    public void ContinueAfterResults()
     {
         if (_battleManager == null)
         {
             Debug.LogError("BattleManager reference is not set in BattleDialogue.");
-            yield break;
+            return;
         }
 
         _battleManager.OnResultsPresented();
@@ -99,7 +145,54 @@ public class BattleDialogue : MonoBehaviour
         SetYarnVariable("$hero_can_act", _battleManager.CanHeroAct);
         SetYarnVariable("$battle_finished", _battleManager.IsBattleFinished);
 
-        yield break;
+        return;
+    }
+
+    // Animation commands
+
+    [YarnCommand("play_animation")]
+    public IEnumerator PlayAnimation(string combatant, string action)
+    {
+        if (!System.Enum.TryParse(combatant, true, out CombatantType combatantType) ||
+            combatantType == CombatantType.None)
+        {
+            Debug.LogError($"Invalid combatant: {combatant}");
+            yield break;
+        }
+
+        if (!System.Enum.TryParse(action, true, out BattleAction battleAction) ||
+            battleAction == BattleAction.None)
+        {
+            Debug.LogError($"Invalid battle action: {action}");
+            yield break;
+        }
+
+        if (_battlePresentation == null)
+        {
+            Debug.LogError("BattlePresentation reference is missing.");
+            yield break;
+        }
+
+        yield return _battlePresentation.PlayAnimation(combatantType, battleAction);
+    }
+
+    [YarnCommand("play_animation_turn_lost")]
+    public IEnumerator PlayAnimationTurnLost(string combatant)
+    {
+        if (!System.Enum.TryParse(combatant, true, out CombatantType combatantType) ||
+            combatantType == CombatantType.None)
+        {
+            Debug.LogError($"Invalid combatant: {combatant}");
+            yield break;
+        }
+
+        if (_battlePresentation == null)
+        {
+            Debug.LogError("BattlePresentation reference is missing.");
+            yield break;
+        }
+
+        yield return _battlePresentation.PlayTurnLost(combatantType);
     }
 
     // ----------------
@@ -124,6 +217,21 @@ public class BattleDialogue : MonoBehaviour
                 action = default;
                 return false;
         }
+    }
+
+    private void ShowPreparedActions(BattleTurn turn)
+    {
+        if (turn == null)
+        {
+            Debug.LogWarning("No prepared turn to show.");
+            return;
+        }
+
+        string heroAction = turn.heroAction?.ToString() ?? "";
+        string beastAction = turn.beastAction?.ToString() ?? "";
+
+        SetYarnVariable("$hero_action", heroAction);
+        SetYarnVariable("$beast_action", beastAction);
     }
 
     private void ShowBattleResult(BattleResult result)
@@ -154,20 +262,53 @@ public class BattleDialogue : MonoBehaviour
         SetYarnVariable("$battle_result_text", text.ToString());
     }
 
+    private string FormatBattleState(BattleStateSnapshot snapshot)
+    {
+        StringBuilder text = new StringBuilder();
+        text.AppendLine($"HP del héroe: {snapshot.heroHP}");
+        text.AppendLine($"HP de la bestia: {snapshot.beastHP}");
+        if (snapshot.heroTurnLost)
+        {
+            text.AppendLine("El héroe perdió su próximo turno.");
+        }
+        if (snapshot.beastTurnLost)
+        {
+            text.AppendLine("La bestia perdió su próximo turno.");
+        }
+        if (snapshot.heroEffects.Count > 0)
+        {
+            text.AppendLine("Efectos activos en el héroe:");
+            foreach (var effect in snapshot.heroEffects)
+            {
+                text.AppendLine($"- Modificador de daño: {effect.damageModifier}, Turnos restantes: {effect.remainingTurns}");
+            }
+        }
+        if (snapshot.beastEffects.Count > 0)
+        {
+            text.AppendLine("Efectos activos en la bestia:");
+            foreach (var effect in snapshot.beastEffects)
+            {
+                text.AppendLine($"- Modificador de daño: {effect.damageModifier}, Turnos restantes: {effect.remainingTurns}");
+            }
+        }
+        return text.ToString();
+    }
+
     private string FormatBattleEvent(BattleEvent battleEvent)
     {
-        string combatant = battleEvent.target.ToString();
+        string source = battleEvent.source.ToString();
+        string target = battleEvent.target.ToString();
 
         switch (battleEvent.eventType)
         {
             case BattleEventType.DamageReceived:
-                return $"{combatant} recibió {battleEvent.value} puntos de daño.";
+                return $"{target} recibió {battleEvent.value} puntos de daño.";
             case BattleEventType.AttackBlocked:
-                return $"{combatant} bloqueó un ataque.";
+                return $"{source} bloqueó un ataque.";
             case BattleEventType.TurnLost:
-                return $"{combatant} perdió su próximo turno.";
+                return $"{source} perdió su próximo turno.";
             case BattleEventType.StatsDebuffed:
-                return $"El ataque de {combatant} fue debilitado en {battleEvent.value} puntos por {battleEvent.duration} turnos.";
+                return $"El ataque de {target} fue debilitado en {battleEvent.value} puntos por {battleEvent.duration} turnos.";
             case BattleEventType.HeroDeath:
                 return $"El héroe ha sido derrotado.";
             case BattleEventType.BeastDeath:
@@ -175,7 +316,7 @@ public class BattleDialogue : MonoBehaviour
             case BattleEventType.PeacefulEnding:
                 return $"La batalla terminó de forma pacífica.";
             default:
-                return $"Evento desconocido para {combatant}.";
+                return $"Evento desconocido.";
         }
     }
 

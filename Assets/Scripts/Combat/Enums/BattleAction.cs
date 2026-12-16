@@ -2,5 +2,6 @@ public enum BattleAction
 {
     Attack,
     Defend,
-    Talk
+    Talk,
+    None
 }
