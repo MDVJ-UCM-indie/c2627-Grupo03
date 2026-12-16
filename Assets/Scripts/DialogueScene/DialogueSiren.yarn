@@ -1,8 +1,6 @@
 title: Siren_Start
 ---
-<<declare $heroName = "Hero">>
-<<declare $beastName = "Beast">>
-<<declare $heroRole = "Warrior">>
+
 {$heroName}: La sirena aparece. Señal de mal augurio. Trae a los ahogados. [select value={$heroRole} Warrior="Los provoca ella." Farmer="Y yo con la cosecha sin recoger." other="" /]
 ->  [select value={$heroRole} Warrior="Volved al mar, bestia" Farmer="Marchaos, no queremos problemas" other="Alejaos de la costa, extraña criatura"/]
     {$beastName}: ¿Y si no quiero?

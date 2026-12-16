@@ -18,14 +18,14 @@ public class AssemblyManager : MonoBehaviour
 
     public void onFragment()
     {
-        if(!coreFragment.CheckSlotsFilled())
+        if (!coreFragment.CheckSlotsFilled())
             panelText.GetComponent<AssemblyTypeWriter>().PlayTypeWriter("Fragmento colocado");
     }
 
     public void onAllFragments()
     {
         //The button appears
-        if(GameManager.Instance.CurrentLevel.SelectedHero != null && GameManager.Instance.CurrentLevel.SelectedBeast != null)
+        if (GameManager.Instance.CurrentLevel.SelectedHero != null && GameManager.Instance.CurrentLevel.SelectedBeast != null)
         {
             panelText.GetComponent<AssemblyTypeWriter>().PlayTypeWriter("Listo para interpretar");
             interpretButton.gameObject.SetActive(true);
@@ -34,6 +34,6 @@ public class AssemblyManager : MonoBehaviour
 
     public void onInterpretButtonClic()
     {
-        GameManager.Instance.GoTo(SceneNames.Dialogue, false);
+        GameManager.Instance.NextScene();
     }
 }

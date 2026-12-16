@@ -7,55 +7,26 @@ public class BattleDialogue : MonoBehaviour
 {
     [SerializeField] private DialogueRunner _dialogueRunner;
     [SerializeField] private BattleManager _battleManager;
-    [SerializeField] private BattleSetup _battleSetup;
     [SerializeField] private BattlePresentation _battlePresentation;
-
-    private BeastAI beastAI;
-
-    public void SetBeastAI(BeastAI ai)
-    {
-        beastAI = ai;
-    }
 
     // BeastAI weights modification commands
 
     [YarnCommand("modify_beast_attack_weight")]
     public void ModifyBeastAttackWeight(int weight)
     {
-        if (beastAI != null)
-        {
-            beastAI.ModifyAttackWeight(weight);
-        }
-        else
-        {
-            Debug.LogWarning("BeastAI reference is not set. Cannot modify attack weight.");
-        }
+        _battleManager.ModifyBeastWeight(BattleAction.Attack, weight);
     }
 
     [YarnCommand("modify_beast_defend_weight")]
     public void ModifyBeastDefendWeight(int weight)
     {
-        if (beastAI != null)
-        {
-            beastAI.ModifyDefendWeight(weight);
-        }
-        else
-        {
-            Debug.LogWarning("BeastAI reference is not set. Cannot modify defend weight.");
-        }
+        _battleManager.ModifyBeastWeight(BattleAction.Defend, weight);
     }
 
     [YarnCommand("modify_beast_talk_weight")]
     public void ModifyBeastTalkWeight(int weight)
     {
-        if (beastAI != null)
-        {
-            beastAI.ModifyTalkWeight(weight);
-        }
-        else
-        {
-            Debug.LogWarning("BeastAI reference is not set. Cannot modify talk weight.");
-        }
+        _battleManager.ModifyBeastWeight(BattleAction.Talk, weight);
     }
 
     // Battle commands
@@ -63,13 +34,13 @@ public class BattleDialogue : MonoBehaviour
     [YarnCommand("start_battle")]
     public void StartBattle()
     {
-        if (_battleSetup == null)
+        if (_battleManager == null)
         {
-            Debug.LogError("BattleSetup reference is missing.");
+            Debug.LogError("BattleManager reference is missing.");
             return;
         }
 
-        _battleSetup.StartBattle();
+        _battleManager.StartBattle();
     }
 
     [YarnCommand("present_battle_state")]
@@ -159,7 +130,7 @@ public class BattleDialogue : MonoBehaviour
 
         return;
     }
-    
+
     [YarnCommand("continue_after_results")]
     public void ContinueAfterResults()
     {
@@ -287,7 +258,7 @@ public class BattleDialogue : MonoBehaviour
         {
             text.Append("No ocurrió nada en la batalla.");
         }
-        
+
         SetYarnVariable("$battle_result_text", text.ToString());
     }
 
