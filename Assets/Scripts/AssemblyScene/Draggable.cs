@@ -80,7 +80,7 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
         isCheckingUpClose = true;
         MoveToFront();
         transform.position = new Vector3(0.0f, 2.0f, transform.position.z);
-        transform.localScale = new Vector3(5.0f, 5.0f, transform.localScale.z);
+        transform.localScale = new Vector3(4.0f, 4.0f, transform.localScale.z);
     }
 
     public void UncheckFragment()
