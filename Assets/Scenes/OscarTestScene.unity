@@ -466,6 +466,36 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   myPanel: {fileID: 728640757}
   charPerSecond: 30
+  onWritingStarted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1633356756}
+        m_TargetAssemblyTypeName: AssemblyTutorial, Assembly-CSharp
+        m_MethodName: OnTextStarted
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onWritingDone:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1633356756}
+        m_TargetAssemblyTypeName: AssemblyTutorial, Assembly-CSharp
+        m_MethodName: OnTextWritten
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &453406057
 GameObject:
   m_ObjectHideFlags: 0
@@ -703,7 +733,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 5
+  orthographic size: 10
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -1772,6 +1802,7 @@ GameObject:
   - component: {fileID: 1633356753}
   - component: {fileID: 1633356752}
   - component: {fileID: 1633356756}
+  - component: {fileID: 1633356757}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1876,6 +1907,54 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1496ae18c1ad54682dfb80b2d36532, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  sideTable: {fileID: 565324065}
+  assemblyText: {fileID: 252866322}
+--- !u!61 &1633356757
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1633356751}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 32.263763, y: -263.2348}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 804.57526, y: 155.43188}
+  m_EdgeRadius: 0
 --- !u!1 &1908192858
 GameObject:
   m_ObjectHideFlags: 0

@@ -18,7 +18,7 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
     [SerializeField] private float sizeSpeed = 0.2f;
     [Tooltip("Radius for the fragment to detect the slot when dragging")]
     [SerializeField] private float dropRadius = 0.0f;
-
+    
     private bool isDragging;
     private Vector3 grabOffset;
     private Vector3 originalPosition;
@@ -78,13 +78,15 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
     public void CheckFragmentUpClose()
     {
         isCheckingUpClose = true;
-        transform.position = new Vector3(0.0f, 0.0f, transform.position.z);
+        MoveToFront();
+        transform.position = new Vector3(0.0f, 2.0f, transform.position.z);
         transform.localScale = new Vector3(5.0f, 5.0f, transform.localScale.z);
     }
 
     public void UncheckFragment()
     {
         isCheckingUpClose = false;
+        RestoreOrder();
         transform.position = originalPosition;
         transform.localScale = originalScale;
     }
