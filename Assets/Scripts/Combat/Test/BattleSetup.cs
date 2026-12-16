@@ -13,8 +13,8 @@ public class BattleSetup : MonoBehaviour
 
     private void Awake()
     {
-        _heroData = GameManager.Instance.CurrentLevel.SelectedHero;
-        _beastData = GameManager.Instance.CurrentLevel.SelectedBeast;
+        //_heroData = GameManager.Instance.CurrentLevel.SelectedHero;
+        //_beastData = GameManager.Instance.CurrentLevel.SelectedBeast;
 
         if (_heroData == null || _beastData == null ||
         _battleDialogue == null || _dialogueRunner == null)
