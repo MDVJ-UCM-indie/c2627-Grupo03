@@ -266,7 +266,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 217898976}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 367e55bc5f1c1a64fb5c9c3521c6661a, type: 3}
   m_Name: 
@@ -671,8 +671,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 20
+  m_fontSizeBase: 20
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2227,6 +2227,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   fragmentZoomPanel: {fileID: 2144723148}
   fragmentZoomText: {fileID: 385579109}
+  fragmentTextText: {fileID: 252866320}
 --- !u!1 &1908192858
 GameObject:
   m_ObjectHideFlags: 0
