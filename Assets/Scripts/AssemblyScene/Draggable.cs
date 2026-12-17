@@ -79,14 +79,16 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
     {
         isCheckingUpClose = true;
         MoveToFront();
-        transform.position = new Vector3(0.0f, 2.0f, transform.position.z);
-        transform.localScale = new Vector3(4.0f, 4.0f, transform.localScale.z);
+        GameObject.Find("Canvas").GetComponent<FragmentCloseUp>().CheckFragmentUpClose();
+        transform.position = new Vector3(3.0f, 2.0f, transform.position.z);
+        transform.localScale = new Vector3(3.0f, 3.0f, transform.localScale.z);
     }
 
     public void UncheckFragment()
     {
         isCheckingUpClose = false;
         RestoreOrder();
+        GameObject.Find("Canvas").GetComponent<FragmentCloseUp>().UncheckFragmentUpClose();
         transform.position = originalPosition;
         transform.localScale = originalScale;
     }
