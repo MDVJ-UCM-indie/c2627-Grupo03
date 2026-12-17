@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/AssemblyScene.unity
     guid: b885c45816a78c14290d5c0ed05d5d52
   - enabled: 1
-    path: Assets/Scenes/OscarTestScene.unity
+    path: Assets/Scenes/AssemblyScene.unity
     guid: 3a4a6e2ee1d96c94d86ffc0d9f06bdd0
   - enabled: 1
     path: Assets/Scenes/DialogueScene.unity
