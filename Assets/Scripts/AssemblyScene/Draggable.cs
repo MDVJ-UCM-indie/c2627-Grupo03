@@ -79,7 +79,7 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
     {
         isCheckingUpClose = true;
         MoveToFront();
-        GameObject.Find("Canvas").GetComponent<FragmentCloseUp>().CheckFragmentUpClose();
+        GameObject.Find("Canvas").GetComponent<FragmentCloseUp>().CheckFragmentUpClose(this.gameObject);
         transform.position = new Vector3(3.0f, 2.0f, transform.position.z);
         transform.localScale = new Vector3(3.0f, 3.0f, transform.localScale.z);
     }
@@ -105,7 +105,7 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
             }
             newScale = new Vector3(originalScale.x * sizeMult, originalScale.y * sizeMult, originalScale.z);
             needScaleChange = true;
-
+            GameObject.Find("Canvas").GetComponent<FragmentCloseUp>().FragmentGrabText(this.gameObject);
             grabOffset = transform.position - mouseWorldPos;
             setMousePositionToFollow(mouseWorldPos);
             isDragging = true;
