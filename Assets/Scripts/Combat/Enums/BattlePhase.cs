@@ -1,6 +1,5 @@
 public enum BattlePhase
 {
-    Initializing,
     PresentingBattleState,
     WaitingForHeroAction,
     WaitingForForcedTurn,
