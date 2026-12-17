@@ -79,7 +79,7 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
     {
         isCheckingUpClose = true;
         MoveToFront();
-        GameObject.Find("Canvas").GetComponent<FragmentCloseUp>().CheckFragmentUpClose();
+        GameObject.Find("Canvas").GetComponent<FragmentCloseUp>().CheckFragmentUpClose(this.gameObject);
         transform.position = new Vector3(3.0f, 2.0f, transform.position.z);
         transform.localScale = new Vector3(3.0f, 3.0f, transform.localScale.z);
     }
@@ -105,16 +105,19 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
             }
             newScale = new Vector3(originalScale.x * sizeMult, originalScale.y * sizeMult, originalScale.z);
             needScaleChange = true;
-
+            
             grabOffset = transform.position - mouseWorldPos;
             setMousePositionToFollow(mouseWorldPos);
             isDragging = true;
-        }else if(eventData.button == PointerEventData.InputButton.Right)
+        }else if(eventData.button == PointerEventData.InputButton.Right || (eventData.button == PointerEventData.InputButton.Left && isCheckingUpClose))
         {
-            if (!isCheckingUpClose)
-                CheckFragmentUpClose();
-            else
-                UncheckFragment();
+            if (!attached  && !isDragging)
+            {
+                if (!isCheckingUpClose)
+                    CheckFragmentUpClose();
+                else
+                    UncheckFragment();
+            }
         }
     }
 
@@ -244,6 +247,7 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
             }
             return;
         }
+        GameObject.Find("Canvas").GetComponent<FragmentCloseUp>().FragmentGrabText(this.gameObject);
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

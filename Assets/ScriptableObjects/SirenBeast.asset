@@ -20,6 +20,7 @@ MonoBehaviour:
     _attackWeight: 33
     _defendWeight: 3
     _dialogueWeight: 3
+  _role: 1
   _yarnStartNode: Siren_Start
   _forcedBattleAction: 0
   _textPools:
