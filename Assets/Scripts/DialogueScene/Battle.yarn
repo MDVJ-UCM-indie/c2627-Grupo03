@@ -1,27 +1,48 @@
 ﻿title: Battle
 ---
-<<declare $hero_can_act = true>>
-<<declare $battle_finished = false>>
-<<declare $battle_result_text = "">>
 
 <<if $battle_finished>>
     Narrador: El combate ha terminado.
     <<stop>>
 <<endif>>
 
+<<present_battle_state "Battle System">>
+
+Narrador: {$battle_state_text}
+
+<<battle_state_presented "Battle System">>
+
 <<if $hero_can_act>>
     Narrador: Selecciona una opción
 
     -> Atacar
-        <<resolve_hero_action "Battle System" "Attack">>
+        <<prepare_hero_action "Battle System" "Attack">>
     -> Defender
-        <<resolve_hero_action "Battle System" "Defend">>
+        <<prepare_hero_action "Battle System" "Defend">>
     -> Hablar
-        <<resolve_hero_action "Battle System" "Talk">>
+        <<prepare_hero_action "Battle System" "Talk">>
 <<else>>
     Narrador: No puedes actuar este turno
-    <<resolve_with_no_hero_action "Battle System">>
+    <<prepare_with_no_hero_action "Battle System">>
 <<endif>>
+
+<<if $hero_action != "">>
+    Narrador: El héroe realiza {$hero_action}.
+    <<play_animation "Battle System" "Hero" {$hero_action}>>
+<<else>>
+    Narrador: El héroe ha perdido su turno.
+    <<play_animation_turn_lost "Battle System" "Hero">>
+<<endif>>
+
+<<if $beast_action != "">>
+    Narrador: La bestia realiza {$beast_action}.
+    <<play_animation "Battle System" "Beast" {$beast_action}>>
+<<else>>
+    Narrador: La bestia ha perdido su turno.
+    <<play_animation_turn_lost "Battle System" "Beast">>
+<<endif>>
+
+<<resolve_turn "Battle System">>
 
 Narrador: {$battle_result_text}
 

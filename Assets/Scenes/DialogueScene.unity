@@ -615,7 +615,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1744975257
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -629,6 +629,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
   _runner: {fileID: 925851633}
+  _battleManager: {fileID: 2110569304}
   _testHero: {fileID: 11400000, guid: 7d2a8b70553aa43a78480b755bb46da6, type: 2}
   _testBeast: {fileID: 11400000, guid: 7d0f41a6b09924ede9927c5ddadb3574, type: 2}
 --- !u!4 &1744975258
@@ -657,7 +658,6 @@ GameObject:
   - component: {fileID: 2110569301}
   - component: {fileID: 2110569304}
   - component: {fileID: 2110569303}
-  - component: {fileID: 2110569302}
   m_Layer: 0
   m_Name: Battle System
   m_TagString: Untagged
@@ -680,23 +680,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2110569302
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2110569300}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0b22b711c8b45d04ca0d7d9ab4a0b746, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BattleSetup
-  _heroData: {fileID: 11400000, guid: 7d2a8b70553aa43a78480b755bb46da6, type: 2}
-  _beastData: {fileID: 11400000, guid: 71931e766587c48fab17932c3e6232af, type: 2}
-  _battleManager: {fileID: 2110569304}
-  _battleDialogue: {fileID: 2110569303}
-  _dialogueRunner: {fileID: 925851633}
 --- !u!114 &2110569303
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -711,7 +694,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BattleDialogue
   _dialogueRunner: {fileID: 925851633}
   _battleManager: {fileID: 2110569304}
-  _battleSetup: {fileID: 2110569302}
 --- !u!114 &2110569304
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -724,6 +706,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67ba15223f5913b4e83d36485173ce2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleManager
+  _testHero: {fileID: 11400000, guid: 7d2a8b70553aa43a78480b755bb46da6, type: 2}
+  _testBeast: {fileID: 11400000, guid: 7d0f41a6b09924ede9927c5ddadb3574, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

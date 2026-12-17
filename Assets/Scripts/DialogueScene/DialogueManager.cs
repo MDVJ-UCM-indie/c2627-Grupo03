@@ -4,6 +4,7 @@ using Yarn.Unity;
 public class DialogueManager : MonoBehaviour
 {
     [SerializeField] private DialogueRunner _runner;
+    [SerializeField] private BattleManager _battleManager;
     [SerializeField] private HeroData _testHero;
     [SerializeField] private BeastData _testBeast;
 
@@ -16,18 +17,23 @@ public class DialogueManager : MonoBehaviour
             level.SelectCharacters(_testHero, _testBeast);
         }
 
+        HeroData hero = level.SelectedHero;
         BeastData beast = level.SelectedBeast;
-        if (beast == null || string.IsNullOrEmpty(beast.YarnStartNode))
+
+        if (hero == null || beast == null || string.IsNullOrEmpty(beast.YarnStartNode))
         {
-            Debug.LogError("No beast selected or empty Yarn Start Node");
+            Debug.LogError("No hero or beast selected, or empty Yarn Start Node");
             return;
         }
 
-        HeroData hero = level.SelectedHero;
         _runner.VariableStorage.SetValue("$heroName", hero.DisplayName);
         _runner.VariableStorage.SetValue("$beastName", beast.DisplayName);
         _runner.VariableStorage.SetValue("$heroRole", hero.Role.ToString());
 
+        _battleManager.Prepare();
+
         await _runner.RunDialogue(beast.YarnStartNode, destroyCancellationToken);
+
+        GameManager.Instance.NextScene();
     }
 }

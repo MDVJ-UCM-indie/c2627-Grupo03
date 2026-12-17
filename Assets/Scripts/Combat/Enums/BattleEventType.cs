@@ -1,6 +1,7 @@
 public enum BattleEventType
 {
     DamageReceived,
+    ActionPerformed,
     TurnLost,
     StatsDebuffed,
     AttackBlocked,
