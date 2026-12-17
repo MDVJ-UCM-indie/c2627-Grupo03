@@ -1,6 +1,8 @@
 using System.Collections;
 using TMPro;
+using Unity.Android.Gradle.Manifest;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class AssemblyTypeWriter : MonoBehaviour
 {
@@ -8,16 +10,19 @@ public class AssemblyTypeWriter : MonoBehaviour
     public GameObject myPanel;
     public float charPerSecond = 30.0f;
 
+    [System.Serializable] public class TypeWriterEvent : UnityEvent<AssemblyTypeWriter>{}
+    public TypeWriterEvent onWritingStarted = new TypeWriterEvent();
+    public TypeWriterEvent onWritingDone = new TypeWriterEvent();
+
     public void PlayTypeWriter(string textToPlay)
     {
-        myPanel.SetActive(true);
         StopAllCoroutines();
         StartCoroutine(TypeRoutine(textToPlay));
     }
 
     IEnumerator TypeRoutine(string textToPlay)
     {
-        
+        onWritingStarted.Invoke(this);
         textComponent = GetComponent<TextMeshProUGUI>();
         textComponent.text = textToPlay;
         textComponent.maxVisibleCharacters = 0;
@@ -33,7 +38,6 @@ public class AssemblyTypeWriter : MonoBehaviour
             textComponent.maxVisibleCharacters = charsShown;
             yield return null;
         }
-        yield return new WaitForSeconds(1);
-        myPanel.SetActive(false);
+        onWritingDone.Invoke(this);
     }
 }
