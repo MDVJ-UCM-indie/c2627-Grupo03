@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fda3691c433f41342866604c0d8ee469, type: 3}
+  m_Name: Pool_AudienceReaction
+  m_EditorClassIdentifier: Assembly-CSharp::TextPool
+  _texts:
+  - Text: "\xBFEso era un drag\xF3n o un perro grande?"
+  - Text: "Yo ven\xEDa a por las palomitas..."
+  - Text: "\xA1Que alguien despierte al del fondo!"
+  - Text: Mi abuela cuenta mejores historias.
+  - Text: "\xBFPero eso es legal?"
+  - Text: "\xA1Otra, otra!"
+  - Text: No he entendido nada, pero me ha encantado.
+  - Text: "Disculpe, \xBFhay segunda parte?"
+  - Text: Esto no estaba en el programa.
+  - Text: "\xA1Qu\xE9 final m\xE1s raro!"
+  - Text: "\xA1Qu\xE9 final m\xE1s raro!"

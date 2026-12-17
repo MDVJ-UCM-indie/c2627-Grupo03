@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fda3691c433f41342866604c0d8ee469, type: 3}
+  m_Name: Pool_TransitionToEvaluation_Warrior_Urco_NoBattle
+  m_EditorClassIdentifier: Assembly-CSharp::TextPool
+  _texts:
+  - Text: "La tensi\xF3n entre el Guerrero y el Urco se disipa. Uno comprendi\xF3 que la violencia contra este ser no solucionar\xEDa nada, y el otro vuelve a las aguas una vez cumplido su prop\xF3sito. Y nuestro h\xE9roe seguramente pasar\xEDa todo el tiempo que pudo con su hijo, agradeciendo cada segundo, y prepar\xE1ndose para cuando llegara el momento. Hay fuerzas que no podemos controlar, y lo sab\xEDan. Lo m\xE1s importante para nosotros puede desaparecer cuando menos lo esperamos, pero precisamente por eso aprovechar el presente es prioritario. En cierto modo, el can le habr\xEDa dado un regalo."

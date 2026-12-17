@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fda3691c433f41342866604c0d8ee469, type: 3}
+  m_Name: Pool_TransitionToEvaluation_Warrior_Urco_HeroWins
+  m_EditorClassIdentifier: Assembly-CSharp::TextPool
+  _texts:
+  - Text: "El Guerrero acaba sin piedad con la vida de la bestia, en esa misma playa. Cegado por la ira, por instinto de tantos a\xF1os de combate, por luchar contra el mismo destino\u2026 El motivo podr\xEDa ser cualquiera. \xBFDetendr\xEDa eso la profec\xEDa del Urco? No lo sabemos. Puede que s\xED, puede que no. Aunque, si en efecto no era m\xE1s que el mensajero, lo m\xE1s probable es que el Guerrero viviera en negaci\xF3n hasta el d\xEDa que su hijo falleciera, sin poder hacer nada para evitarlo. Un recordatorio de que hay que saber qu\xE9 batallas librar, y qu\xE9 es lo verdaderamente importante."
