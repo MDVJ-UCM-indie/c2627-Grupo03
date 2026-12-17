@@ -8,6 +8,7 @@ public class BattleDialogue : MonoBehaviour
     [SerializeField] private DialogueRunner _dialogueRunner;
     [SerializeField] private BattleManager _battleManager;
     [SerializeField] private BattlePresentation _battlePresentation;
+    private TextPoolSelector _textPoolSelector = new();
 
     // BeastAI weights modification commands
 
@@ -73,7 +74,31 @@ public class BattleDialogue : MonoBehaviour
         }
         _battleManager.OnBattleStatePresented();
 
-        SetYarnVariable("$hero_can_act", _battleManager.CanHeroAct);
+        bool canHeroAct = _battleManager.CanHeroAct;
+
+        SetYarnVariable("$hero_can_act", canHeroAct);
+
+        if(!canHeroAct)
+        {
+            return;
+        }
+
+        HeroTextPools pools = GameManager.Instance.CurrentLevel.SelectedHero.TextPools;
+
+        SetYarnVariable(
+            "$hero_attack_option",
+            _textPoolSelector.SelectRandomText(pools.AttackOptionPool)
+        );
+
+        SetYarnVariable(
+            "$hero_defend_option",
+            _textPoolSelector.SelectRandomText(pools.DefendOptionPool)
+        );
+
+        SetYarnVariable(
+            "$hero_talk_option",
+            _textPoolSelector.SelectRandomText(pools.TalkOptionPool)
+        );
     }
 
     [YarnCommand("prepare_hero_action")]
@@ -227,11 +252,45 @@ public class BattleDialogue : MonoBehaviour
             return;
         }
 
-        string heroAction = turn.heroAction?.ToString() ?? "";
-        string beastAction = turn.beastAction?.ToString() ?? "";
+        BattleAction? heroAction = turn.heroAction;
+        BattleAction? beastAction = turn.beastAction;
 
-        SetYarnVariable("$hero_action", heroAction);
-        SetYarnVariable("$beast_action", beastAction);
+        SetYarnVariable("$hero_action", heroAction?.ToString() ?? "");
+        SetYarnVariable("$beast_action", beastAction?.ToString() ?? "");
+
+        if (heroAction.HasValue)
+        {
+            HeroTextPools heroPools = GameManager.Instance.CurrentLevel.SelectedHero.TextPools;
+            switch (heroAction.Value)
+            {
+                case BattleAction.Attack:
+                    SetYarnVariable("$hero_dialogue", _textPoolSelector.SelectRandomText(heroPools.AttackDialoguePool));
+                    break;
+                case BattleAction.Defend:
+                    SetYarnVariable("$hero_dialogue", _textPoolSelector.SelectRandomText(heroPools.DefendDialoguePool));
+                    break;
+                case BattleAction.Talk:
+                    SetYarnVariable("$hero_dialogue", _textPoolSelector.SelectRandomText(heroPools.TalkDialoguePool));
+                    break;
+            }
+        }
+
+        if (beastAction.HasValue)
+        {
+            BeastTextPools beastPools = GameManager.Instance.CurrentLevel.SelectedBeast.TextPools;
+            switch (beastAction.Value)
+            {
+                case BattleAction.Attack:
+                    SetYarnVariable("$beast_dialogue", _textPoolSelector.SelectRandomText(beastPools.AttackDialoguePool));
+                    break;
+                case BattleAction.Defend:
+                    SetYarnVariable("$beast_dialogue", _textPoolSelector.SelectRandomText(beastPools.DefendDialoguePool));
+                    break;
+                case BattleAction.Talk:
+                    SetYarnVariable("$beast_dialogue", _textPoolSelector.SelectRandomText(beastPools.TalkDialoguePool));
+                    break;
+            }
+        }
     }
 
     private void ShowBattleResult(BattleResult result)
