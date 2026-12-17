@@ -349,8 +349,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -6.9405, y: 1.1567}
-  m_SizeDelta: {x: 722.8538, y: 158.7351}
+  m_AnchoredPosition: {x: -16.5587, y: -1.0496}
+  m_SizeDelta: {x: 1108.015, y: 119.0217}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &252866320
 MonoBehaviour:
@@ -583,7 +583,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 395.81, y: -298.46}
+  m_AnchoredPosition: {x: 599, y: -437}
   m_SizeDelta: {x: 19.9456, y: 19.2044}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &385579107
@@ -983,7 +983,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 10
+  orthographic size: 8
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -1684,8 +1684,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 32.38916, y: -263.91888}
-  m_SizeDelta: {x: -1110.4858, y: -920.7782}
+  m_AnchoredPosition: {x: 0, y: -387.67}
+  m_SizeDelta: {x: -583.9071, y: -920.7782}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &728640759
 MonoBehaviour:
@@ -2164,7 +2164,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1496ae18c1ad54682dfb80b2d36532, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  _isTutorialActive: 0
+  _isTutorialActive: 1
   sideTable: {fileID: 565324065}
   dialogTriangle: {fileID: 333231700}
   assemblyText: {fileID: 252866322}
