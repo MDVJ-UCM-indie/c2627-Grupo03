@@ -20,6 +20,7 @@ public class BattleManager : MonoBehaviour
     private BattlePhase currentPhase = BattlePhase.Finished;
     private bool battleEndReached; // Checks if an end condition has been reached (either combatant is dead or peaceful turn limit reached)
     private bool started;
+    private bool battleHappened;
     public bool IsBattleFinished => currentPhase == BattlePhase.Finished; // Checks if the manager has reached the Finished phase, which indicates that the battle has concluded and no further actions can be taken.
     public bool CanHeroAct => currentPhase == BattlePhase.WaitingForHeroAction;
 
@@ -51,6 +52,7 @@ public class BattleManager : MonoBehaviour
         preparedTurn = null;
         battleEndReached = false;
         started = false;
+        battleHappened = false;
         currentPhase = BattlePhase.Finished;
     }
 
@@ -91,6 +93,7 @@ public class BattleManager : MonoBehaviour
         }
 
         started = true;
+        battleHappened = true;
         ChangePhase(BattlePhase.PresentingBattleState);
     }
 
@@ -337,5 +340,25 @@ public class BattleManager : MonoBehaviour
     private void ChangePhase(BattlePhase newPhase)
     {
         currentPhase = newPhase;
+    }
+
+    public LevelOutcome GetOutcome()
+    {
+        if (!battleHappened)
+        {
+            return LevelOutcome.NoBattle;
+        }
+
+        if (hero.isDead)
+        {
+            return LevelOutcome.BeastWins;
+        }
+
+        if (beast.isDead)
+        {
+            return LevelOutcome.HeroWins;
+        }
+
+        return LevelOutcome.NoBattle;
     }
 }

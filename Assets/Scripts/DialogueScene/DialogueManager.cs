@@ -33,6 +33,7 @@ public class DialogueManager : MonoBehaviour
         _battleManager.Prepare();
 
         await _runner.RunDialogue(beast.YarnStartNode, destroyCancellationToken);
+        level.Outcome = _battleManager.GetOutcome();
 
         GameManager.Instance.NextScene();
     }
