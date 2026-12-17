@@ -22,3 +22,10 @@ MonoBehaviour:
     _dialogueWeight: 0
   _role: 0
   _roleDisplayName: guerrero
+  _textPools:
+    AttackOptionPool: {fileID: 11400000, guid: 6a760ac52ab7e4c439efaf894260c75a, type: 2}
+    DefendOptionPool: {fileID: 11400000, guid: b428f0f6ab1f35b4984b793aaae55e07, type: 2}
+    TalkOptionPool: {fileID: 11400000, guid: c5b347d2bee7ac649819ff6d26094b97, type: 2}
+    AttackDialoguePool: {fileID: 11400000, guid: 9886c7cb22431a3418a12c7f2a0d9a30, type: 2}
+    DefendDialoguePool: {fileID: 11400000, guid: 26541f8478de16c4cac155d6dafa423f, type: 2}
+    TalkDialoguePool: {fileID: 11400000, guid: 901518bd9ed2c2d44bc88d478e6fd2a1, type: 2}
