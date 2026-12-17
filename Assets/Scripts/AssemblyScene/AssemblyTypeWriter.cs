@@ -1,6 +1,5 @@
 using System.Collections;
 using TMPro;
-using Unity.Android.Gradle.Manifest;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -10,7 +9,7 @@ public class AssemblyTypeWriter : MonoBehaviour
     public GameObject myPanel;
     public float charPerSecond = 30.0f;
 
-    [System.Serializable] public class TypeWriterEvent : UnityEvent<AssemblyTypeWriter>{}
+    [System.Serializable] public class TypeWriterEvent : UnityEvent<AssemblyTypeWriter> { }
     public TypeWriterEvent onWritingStarted = new TypeWriterEvent();
     public TypeWriterEvent onWritingDone = new TypeWriterEvent();
 
@@ -31,7 +30,7 @@ public class AssemblyTypeWriter : MonoBehaviour
         int charsShown = 0;
         int charTotal = textToPlay.Length;
 
-        while(charsShown < charTotal)
+        while (charsShown < charTotal)
         {
             time += Time.deltaTime * charPerSecond;
             charsShown = Mathf.Min((int)time, charTotal);
