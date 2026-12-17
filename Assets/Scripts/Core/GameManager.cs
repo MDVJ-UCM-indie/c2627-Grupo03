@@ -9,13 +9,31 @@ public class GameManager : MonoBehaviour
     public CareerState Career { get; private set; }
     public LevelState CurrentLevel { get; private set; } = new LevelState();
     public Texture2D LastFrame { get; private set; }
+    public TransitionId CurrentTransition { get; private set; }
+    public string TransitionTarget { get; private set; }
 
-    private static readonly Dictionary<string, string> DefaultNext = new()
+    private struct FlowStep
     {
-        { SceneNames.Assembly, SceneNames.Dialogue },
-        { SceneNames.Dialogue, SceneNames.Evaluation },
-        { SceneNames.Evaluation, SceneNames.Assembly }
+        public string Next;
+        public TransitionId Transition;
+
+        public FlowStep(string next, TransitionId transition)
+        {
+            Next = next;
+            Transition = transition;
+        }
     };
+
+
+    private static readonly Dictionary<string, FlowStep> Flow = new()
+    {
+    { SceneNames.MainMenu, new FlowStep(SceneNames.Assembly, TransitionId.Intro) },
+    { SceneNames.Assembly, new FlowStep(SceneNames.Dialogue, TransitionId.ToDialogue) },
+    { SceneNames.Dialogue, new FlowStep(SceneNames.Evaluation, TransitionId.ToEvaluation) },
+    { SceneNames.Evaluation, new FlowStep(SceneNames.Professors, TransitionId.None) },
+    { SceneNames.Professors, new FlowStep(SceneNames.Assembly, TransitionId.EndDay) }
+};
+
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Bootstrap()
@@ -43,39 +61,48 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    public void NextScene(bool capture = false)
+    public void NextScene()
     {
-        string current = SceneManager.GetActiveScene().name;
-
-        if (!DefaultNext.TryGetValue(current, out string next))
+        string currentSceneName = SceneManager.GetActiveScene().name;
+        if (!Flow.TryGetValue(currentSceneName, out FlowStep step))
         {
-            Debug.LogWarning("No next scene defined for: " + current);
+            Debug.LogError("No flow step defined for scene " + currentSceneName);
             return;
         }
 
-        GoTo(next, capture);
+        if (currentSceneName == SceneNames.Professors)
+        {
+            Career.CompleteLevel();
+        }
+
+        if (step.Transition == TransitionId.None)
+        {
+            GoTo(step.Next);
+        }
+        else
+        {
+            CurrentTransition = step.Transition;
+            TransitionTarget = step.Next;
+            GoTo(SceneNames.Transition);
+        }
     }
 
     public void GoTo(string sceneName, bool capture = false)
     {
         if (sceneName == SceneNames.Assembly)
         {
-            if (SceneManager.GetActiveScene().name == SceneNames.Evaluation)
-            {
-                Career.CompleteLevel();
-            }
-
             CurrentLevel = new LevelState();
             ClearLastFrame();
         }
 
         if (capture)
         {
+            ClearLastFrame();
             StartCoroutine(CaptureThenLoad(sceneName));
         }
         else
         {
-            SceneManager.LoadScene(sceneName);
+            StartCoroutine(FadeThenLoad(sceneName));
         }
     }
 
@@ -91,10 +118,13 @@ public class GameManager : MonoBehaviour
     private IEnumerator CaptureThenLoad(string sceneName)
     {
         yield return new WaitForEndOfFrame();
-
-        ClearLastFrame();
         LastFrame = ScreenCapture.CaptureScreenshotAsTexture();
+        SceneManager.LoadScene(sceneName);
+    }
 
+    private IEnumerator FadeThenLoad(string sceneName)
+    {
+        yield return ScreenFader.Instance.FadeTo(1f);
         SceneManager.LoadScene(sceneName);
     }
 }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SirenBeast
   m_EditorClassIdentifier: Assembly-CSharp::BeastData
   _displayName: Ariel
-  _sprite: {fileID: 0}
+  _sprite: {fileID: 21300000, guid: daec89fd5a403e2418e1b77c22b05a61, type: 3}
   _combat:
     _maxHealth: 10
     _damage: 2
@@ -21,3 +21,4 @@ MonoBehaviour:
     _defendWeight: 3
     _dialogueWeight: 3
   _yarnStartNode: Siren_Start
+  _forcedBattleAction: 0
