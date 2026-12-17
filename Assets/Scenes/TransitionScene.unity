@@ -470,10 +470,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TransitionManager
   _content: {fileID: 1972344655}
   _label: {fileID: 1204834414}
-  _texts: {fileID: 11400000, guid: 3ad96255f53174589897a019557b19b8, type: 2}
-  _fadeInTime: 1
-  _holdTime: 2
+  _table: {fileID: 11400000, guid: f885ac6a41dee45e1af076c39aa02430, type: 2}
+  _holdTime: 3
   _fadeOutTime: 1
+  _charactersPerSecond: 40
 --- !u!4 &762253227
 Transform:
   m_ObjectHideFlags: 0
@@ -684,7 +684,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 2
+  m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0

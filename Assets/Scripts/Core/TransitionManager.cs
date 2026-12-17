@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -7,9 +8,10 @@ public class TransitionManager : MonoBehaviour
 {
     [SerializeField] private CanvasGroup _content;
     [SerializeField] private TMP_Text _label;
-    [SerializeField] private TransitionTexts _texts;
+    [SerializeField] private TextTable _table;
     [SerializeField] private float _holdTime = 3f;
     [SerializeField] private float _fadeOutTime = 1f;
+    [SerializeField] private float _charactersPerSecond = 40f;
 
     private void Start()
     {
@@ -20,25 +22,38 @@ public class TransitionManager : MonoBehaviour
     {
         GameManager manager = GameManager.Instance;
         string target = manager.TransitionTarget;
-
-        if (string.IsNullOrEmpty(target))
-        {
-            Debug.LogError("Transition scene opened without a target scene");
-            yield break;
-        }
+        bool capture = manager.CurrentTransition == TransitionId.ToEvaluation;
 
         _content.alpha = 1f;
-        _label.text = Format(_texts.GetText(manager.CurrentTransition), manager.CurrentLevel);
+        yield return Type(Format(GetText(manager), manager.CurrentLevel));
 
-        yield return new WaitForSeconds(_holdTime);
+        yield return new WaitForSecondsRealtime(_holdTime);
 
-        bool capture = manager.CurrentTransition == TransitionId.ToEvaluation;
         if (!capture)
         {
             yield return Fade(1f, 0f, _fadeOutTime);
         }
 
         manager.GoTo(target, capture);
+    }
+
+    private IEnumerator Type(string text)
+    {
+        _label.text = text;
+        _label.maxVisibleCharacters = 0;
+        _label.ForceMeshUpdate();
+
+        int total = _label.textInfo.characterCount;
+        float elapsed = 0f;
+
+        while (_label.maxVisibleCharacters < total)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            _label.maxVisibleCharacters = Mathf.Min(total, Mathf.FloorToInt(elapsed * _charactersPerSecond));
+            yield return null;
+        }
+
+        _label.maxVisibleCharacters = total;
     }
 
     private IEnumerator Fade(float from, float to, float time)
@@ -53,7 +68,41 @@ public class TransitionManager : MonoBehaviour
         _content.alpha = to;
     }
 
-    private Dictionary<string, string> BuildValues(LevelState level)
+    private string GetText(GameManager manager)
+    {
+        LevelState level = manager.CurrentLevel;
+
+        TextQuery query = new()
+        {
+            Id = ToTextId(manager.CurrentTransition),
+            Outcome = level.Outcome
+        };
+
+        if (level.SelectedHero != null)
+        {
+            query.HeroRole = level.SelectedHero.Role;
+        }
+
+        if (level.SelectedBeast != null)
+        {
+            query.BeastRole = level.SelectedBeast.Role;
+        }
+
+        return _table.Pick(query);
+    }
+
+    private TextId ToTextId(TransitionId transition)
+    {
+        return transition switch
+        {
+            TransitionId.Intro => TextId.TransitionIntro,
+            TransitionId.ToDialogue => TextId.TransitionToDialogue,
+            TransitionId.ToEvaluation => TextId.TransitionToEvaluation,
+            _ => TextId.TransitionEndDay,
+        };
+    }
+
+    private string Format(string text, LevelState level)
     {
         Dictionary<string, string> values = new();
 
@@ -68,16 +117,11 @@ public class TransitionManager : MonoBehaviour
             values["beastName"] = level.SelectedBeast.DisplayName;
         }
 
-        return values;
-    }
-
-    private string Format(string text, LevelState level)
-    {
-        Dictionary<string, string> values = BuildValues(level);
         foreach (KeyValuePair<string, string> pair in values)
         {
             text = text.Replace("{" + pair.Key + "}", pair.Value);
         }
+
         return text;
     }
 }
