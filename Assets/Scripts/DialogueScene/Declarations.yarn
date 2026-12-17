@@ -10,4 +10,9 @@
 <<declare $battle_state_text = "">>
 <<declare $hero_action = "">>
 <<declare $beast_action = "">>
+<<declare $hero_attack_option = "Atacar">>
+<<declare $hero_defend_option = "Defender">>
+<<declare $hero_talk_option = "Hablar">>
+<<declare $hero_dialogue = "">>
+<<declare $beast_dialogue = "">>
 ===

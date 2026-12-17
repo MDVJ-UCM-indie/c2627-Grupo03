@@ -15,11 +15,11 @@ Narrador: {$battle_state_text}
 <<if $hero_can_act>>
     Narrador: Selecciona una opción
 
-    -> Atacar
+    -> {$hero_attack_option}
         <<prepare_hero_action "Battle System" "Attack">>
-    -> Defender
+    -> {$hero_defend_option}
         <<prepare_hero_action "Battle System" "Defend">>
-    -> Hablar
+    -> {$hero_talk_option}
         <<prepare_hero_action "Battle System" "Talk">>
 <<else>>
     Narrador: No puedes actuar este turno
@@ -27,7 +27,11 @@ Narrador: {$battle_state_text}
 <<endif>>
 
 <<if $hero_action != "">>
-    Narrador: El héroe realiza {$hero_action}.
+    <<if $hero_action != "Talk">>
+        Narrador: {$hero_dialogue}
+    <<else>>
+        {$heroName}: {$hero_dialogue}
+    <<endif>>
     <<play_animation "Battle System" "Hero" {$hero_action}>>
 <<else>>
     Narrador: El héroe ha perdido su turno.
@@ -35,7 +39,11 @@ Narrador: {$battle_state_text}
 <<endif>>
 
 <<if $beast_action != "">>
-    Narrador: La bestia realiza {$beast_action}.
+    <<if $beast_action != "Talk">>
+        Narrador: {$beast_dialogue}
+    <<else>>
+        {$beastName}: {$beast_dialogue}
+    <<endif>>
     <<play_animation "Battle System" "Beast" {$beast_action}>>
 <<else>>
     Narrador: La bestia ha perdido su turno.

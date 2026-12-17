@@ -22,3 +22,7 @@ MonoBehaviour:
     _dialogueWeight: 3
   _yarnStartNode: UrcoStart
   _forcedBattleAction: 0
+  _textPools:
+    AttackDialoguePool: {fileID: 11400000, guid: edeb5258adbe1c7418c28a926c7c63f3, type: 2}
+    DefendDialoguePool: {fileID: 11400000, guid: fa184191c93b97d4488ffe6eed8a4a08, type: 2}
+    TalkDialoguePool: {fileID: 11400000, guid: bd81faa0d19efaa4ba77af6db96873f4, type: 2}

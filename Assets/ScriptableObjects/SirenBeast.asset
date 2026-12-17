@@ -24,6 +24,6 @@ MonoBehaviour:
   _yarnStartNode: Siren_Start
   _forcedBattleAction: 0
   _textPools:
-    AttackDialoguePool: {fileID: 0}
-    DefendDialoguePool: {fileID: 0}
-    TalkDialoguePool: {fileID: 0}
+    AttackDialoguePool: {fileID: 11400000, guid: d50c1ead7619f144eaafecae4263a6e2, type: 2}
+    DefendDialoguePool: {fileID: 11400000, guid: 4748c5c00ee18c14b9849f496f19d9ce, type: 2}
+    TalkDialoguePool: {fileID: 11400000, guid: 64dcb4a22796edf42b98a633f801863c, type: 2}

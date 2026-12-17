@@ -23,7 +23,6 @@ public class BattleManager : MonoBehaviour
     public bool IsBattleFinished => currentPhase == BattlePhase.Finished; // Checks if the manager has reached the Finished phase, which indicates that the battle has concluded and no further actions can be taken.
     public bool CanHeroAct => currentPhase == BattlePhase.WaitingForHeroAction;
 
-
     public void Prepare()
     {
         LevelState level = GameManager.Instance.CurrentLevel;
@@ -92,7 +91,6 @@ public class BattleManager : MonoBehaviour
         }
 
         started = true;
-        currentPhase = BattlePhase.Initializing;
         ChangePhase(BattlePhase.PresentingBattleState);
     }
 
@@ -188,6 +186,7 @@ public class BattleManager : MonoBehaviour
         if (battleEndReached)
         {
             ChangePhase(BattlePhase.Finished);
+            started = false;
         }
         else
         {
