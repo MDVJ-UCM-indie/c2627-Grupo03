@@ -34,6 +34,6 @@ public class DialogueManager : MonoBehaviour
 
         await _runner.RunDialogue(beast.YarnStartNode, destroyCancellationToken);
 
-        GameManager.Instance.NextScene(true);
+        GameManager.Instance.NextScene();
     }
 }

@@ -1,9 +1,7 @@
 ﻿title: UrcoStart
 position: -577,-55
 ---
-<<declare $heroName = "Hero">>
-<<declare $beastName = "Beast">>
-<<declare $heroRole = "Warrior">>
+
 Héroe: El Urco aparece. Señal de mal augurio. Trae la muerte. [select value={$heroRole} Warrior="La provoca él." Other="" /] 
 ->  [select value={$heroRole} Warrior="Largaos, bestia" Other="Fuera de aquí, extraña criatura"/]
     Urco: ¿O qué?
