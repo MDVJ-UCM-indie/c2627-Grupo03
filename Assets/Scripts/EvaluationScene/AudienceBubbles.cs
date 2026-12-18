@@ -8,6 +8,9 @@ public class AudienceBubbles : MonoBehaviour
     [SerializeField] private Transform[] _anchors;
     [SerializeField] private float _scale = 1f;
     [SerializeField] private int _sortingOrder = 10;
+    [SerializeField] private string[] _fixedTexts;
+    [SerializeField] private bool _useProfessors;
+    [SerializeField] private Professor[] _professors;
 
     public void ShowAll()
     {
@@ -18,7 +21,16 @@ public class AudienceBubbles : MonoBehaviour
             bubble.transform.localScale = Vector3.one * _scale;
 
             TMP_Text label = bubble.GetComponentInChildren<TMP_Text>();
-            if (_table != null)
+
+            if (_useProfessors && i < _professors.Length && _table != null)
+            {
+                label.text = _table.Pick(new TextQuery { Id = TextId.ProfessorFeedback, Professor = _professors[i] });
+            }
+            else if (i < _fixedTexts.Length && !string.IsNullOrEmpty(_fixedTexts[i]))
+            {
+                label.text = _fixedTexts[i];
+            }
+            else if (_table != null)
             {
                 label.text = _table.Pick(new TextQuery { Id = TextId.AudienceReaction });
             }
