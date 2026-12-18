@@ -695,6 +695,9 @@ MonoBehaviour:
   - {fileID: 1846076010}
   _scale: 1
   _sortingOrder: 10
+  _fixedTexts: []
+  _useProfessors: 0
+  _professors: 
 --- !u!1 &802765476
 GameObject:
   m_ObjectHideFlags: 0
