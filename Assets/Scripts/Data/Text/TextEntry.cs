@@ -10,6 +10,7 @@ public class TextEntry
     [SerializeField] private Filter<LevelOutcome> _outcome;
     [SerializeField] private Filter<BattleAction> _heroAction;
     [SerializeField] private Filter<BattleAction> _beastAction;
+    [SerializeField] private Filter<Professor> _professor;
     [SerializeField] private bool _useSelectedOptionIndex;
     [SerializeField] private int _selectedOptionIndex;
     [SerializeField] private TextPool _pool;
@@ -44,6 +45,11 @@ public class TextEntry
         }
 
         if (!_beastAction.Matches(query.BeastAction))
+        {
+            return false;
+        }
+
+        if (!_professor.Matches(query.Professor))
         {
             return false;
         }

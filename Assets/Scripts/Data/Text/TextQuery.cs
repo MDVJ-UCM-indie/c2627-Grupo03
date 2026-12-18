@@ -6,5 +6,6 @@ public class TextQuery
     public LevelOutcome? Outcome { get; set; }
     public BattleAction? HeroAction { get; set; }
     public BattleAction? BeastAction { get; set; }
+    public Professor? Professor { get; set; }
     public int? SelectedOptionIndex { get; set; }
 }
