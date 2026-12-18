@@ -1,13 +1,13 @@
 ﻿title: UrcoStart
-position: -577,-55
+position: -584,40
 ---
 
 Historiador: Nuestro héroe sale de su hogar en estado de alerta. Extraño sería que viviera solo en una casa así en aquel entonces, lo más probable es que esté dejando a su mujer y su hijo en el interior, todavía durmiendo.
-
-Historiador: Se coloca entre su hogar y la bestia. [select value={$heroRole} Warrior="El Guerrero sabe bien por qué se cuentan esas historias de este gigantesco cánido. Él es la causa del desasosiego que dice augurar." Other="" /] 
-Historiador: [select value={$heroRole} Warrior="No es nada más que otra criatura sin sentimientos ni raciocinio, que busca la aniquilación y asesina inocentes a su paso." Other="" /]
-Historiador: [select value={$heroRole} Warrior="Él es quien provoca esas muertes, y no va a hacerlo esta noche." Other="" /] 
-->  [select value={$heroRole} Warrior="Largaos, bestia. No se os ha perdido nada aquí." Other="Fuera de aquí, extraña criatura"/]
+Historiador: Se coloca entre su hogar y la bestia. [select value={$heroRole} Warrior="El Guerrero sabe bien por qué se cuentan esas historias de este gigantesco cánido. Él es la causa del desasosiego que dice augurar." Farmer="" /] 
+// Comprobar si se puede hacer esto con el select para que no salgan líneas vacías.
+Historiador: [select value={$heroRole} Warrior="No es nada más que otra criatura sin sentimientos ni raciocinio, que busca la aniquilación y asesina inocentes a su paso." Farmer="" /]
+Historiador: [select value={$heroRole} Warrior="Él es quien provoca esas muertes, y no va a hacerlo esta noche." Farmer="" /] 
+-> [select value={$heroRole} Warrior="Largaos, bestia. No se os ha perdido nada aquí." Farmer="Fuera de aquí, extraña criatura"/]
     Urco: “¿Y qué haréis si hago caso omiso a vuestra advertencia?” respondió la criatura.
     <<modify_beast_attack_weight "Battle System" 1>>
     Historiador: El héroe se queda atónito ante la situación. No se esperaba tener una conversación con semejante ser. No esperaba siquiera que este fuera a entenderle.
@@ -15,42 +15,36 @@ Historiador: [select value={$heroRole} Warrior="Él es quien provoca esas muerte
     Historiador: Su elocuencia denota una capacidad de pensamiento y conocimiento del lenguaje que ningún animal corriente podría alcanzar nunca. Y parece estar más dispuesto a hablar que a luchar.
     <<modify_beast_talk_weight "Battle System" 1>>
     <<if $heroRole == "Warrior">>
-    Urco: “Estáis tan acostumbrado a tener el control de la batalla, que olvidais que hay muchas cosas que escapan vuestro agarre. No podéis cambiar vuestro destino por la fuerza” 
+        Urco: “Estáis tan acostumbrado a tener el control de la batalla, que olvidais que hay muchas cosas que escapan vuestro agarre. No podéis cambiar vuestro destino por la fuerza” 
     <<endif>>
-    -> Supongo que teneis razón.
+    -> Supongo que tenéis razón.
         <<jump Hijo>>
     -> He de al menos intentarlo.
-    Urco: "Esa ingenuidad será vuestra perdición. Que así sea."
+        Urco: "Esa ingenuidad será vuestra perdición. Que así sea."
         <<modify_beast_attack_weight "Battle System" 1>>
         <<modify_beast_defend_weight "Battle System" 1>>
         <<modify_beast_talk_weight "Battle System" -1>>
         <<jump Combate>>
-
-    <<if $heroRole == "Warrior">>
-    -> Sí se puede, si os mato.
-    Urco: "La arrogancia os consume, Guerrero. Acabais de pronunciar vuestras últimas palabras."
-    <<modify_beast_attack_weight "Battle System" 2>>
-    <<modify_beast_defend_weight "Battle System" 2>>
-    <<modify_beast_talk_weight "Battle System" -2>>
+    -> Sí se puede, si os mato. <<if $heroRole == "Warrior">>
+        Urco: "La arrogancia os consume, Guerrero. Acabais de pronunciar vuestras últimas palabras."
+        <<modify_beast_attack_weight "Battle System" 2>>
+        <<modify_beast_defend_weight "Battle System" 2>>
+        <<modify_beast_talk_weight "Battle System" -2>>
         <<jump Combate>>
-    <<endif>>
-
 -> -El guerrero se lleva su mano al cinto, desenfundando su espada- <<if $heroRole == "Warrior">>
     Historiador: El can suelta un horrible y gutural aullido que resuena en la noche, alzándose sobre su patas traseras. Listo para la batalla.
     <<modify_beast_attack_weight "Battle System" 2>>
     <<modify_beast_defend_weight "Battle System" 2>>
     <<modify_beast_talk_weight "Battle System" -2>>
     <<if $heroRole == "Warrior">>
-    Urco: "Morirás como viviste: esclavo de tu arma."
+        Urco: "Morirás como viviste: esclavo de tu arma."
     <<endif>>
     <<jump Combate>>
-
 -> Mi presencia es peor augurio que la vuestra, Urco <<if $heroRole == "Warrior">>
     <<set $warrior_flag1  = true>>
     Urco: "Y sin embargo, el mensaje de la mía acarrea un peso mil veces mayor."
     Historiador: El héroe se queda atónito ante la situación. No se esperaba tener una conversación con semejante ser. No esperaba siquiera que este fuera a entenderle.
     <<jump Hijo>>
-    
 -> ¿Qué hacéis aquí, criatura?
     Urco: "Ya sabéis lo que hago aquí. Significo la muerte."
     Historiador: El héroe se queda atónito ante la situación. No se esperaba tener una conversación con semejante ser. No esperaba siquiera que este fuera a entenderle.
@@ -63,32 +57,30 @@ position: -190,-143
 Héroe: "Dime pues. ¿Qué ocurrirá? ¿Qué muerte os trae hasta esta costa? ¿Qué presagio venís a contarme?"
 Urco: "Vuestro hijo. No le queda mucho tiempo."
 <<modify_beast_talk_weight "Battle System" 1>>
-Historiador: EL héroe se estremece, y sus músculos se tensan.
+Historiador: El héroe se estremece, y sus músculos se tensan.
 -> Mi augurio para vos sigue siendo peor. <<if $warrior_flag1 == true>>
-Héroe: No vivís para ver el amanecer. Nadie amenaza a mi familia.
+    Héroe: No vivís para ver el amanecer. Nadie amenaza a mi familia.
     <<jump Combate>>
 -> Debe haber algo que pueda hacer.
     <<modify_beast_talk_weight "Battle System" 1>>
     <<if $heroRole == "Warrior">>
-    Urco: "Las guerras ya os han arrebatado el suficiente tiempo juntos. Habeis estado fuera de vuestro hogar demasiado, y apenas os conoce por ello."
-    Urco: "Dejad que os conozca, antes de que llegue la hora. Concededle eso."
+        Urco: "Las guerras ya os han arrebatado el suficiente tiempo juntos. Habeis estado fuera de vuestro hogar demasiado, y apenas os conoce por ello."
+        Urco: "Dejad que os conozca, antes de que llegue la hora. Concededle eso."
     <<else>>
-    Urco: "Disfrutad del tiempo que os queda juntos. Aprovechad cada segundo."
-    <<modify_beast_talk_weight "Battle System" 1>>
+        Urco: "Disfrutad del tiempo que os queda juntos. Aprovechad cada segundo."
+        <<modify_beast_talk_weight "Battle System" 1>>
     <<endif>>
-    <<if $heroRole == "Warrior">>
-    -> [select value={$heroRole} Warrior="Os encontraré, maldito horrible espíritu."/]
-    Urco: "Espero que no sea así. Pues si nos volvemos a ver, será por la misma razón."
+    -> [select value={$heroRole} Warrior="Os encontraré, maldito horrible espíritu."/] <<if $heroRole == "Warrior">>
+        Urco: "Espero que no sea así. Pues si nos volvemos a ver, será por la misma razón."
         <<jump NoInfo>>
-    -> [select value={$heroRole} Warrior="No. Mi tiempo con él no se acaba porque lo digas tú."/]
-    Urco: "Sois incapaz de ver más allá de vuestra propia corta mirada. Decepcionante."
+    -> [select value={$heroRole} Warrior="No. Mi tiempo con él no se acaba porque lo digas tú."/] <<if $heroRole == "Warrior">>
+        Urco: "Sois incapaz de ver más allá de vuestra propia corta mirada. Decepcionante."
         <<modify_beast_defend_weight "Battle System" 1>>
         <<modify_beast_attack_weight "Battle System" 1>>
         <<jump Combate>>
-    <<endif>>
     -> Gracias por el aviso. Lo aprovecharé.
-    Historiador: Y el Urco entonces, le concedería un último regalo. La bestia que todos temen encontrarse, demostrando una vez más al héroe que él solo es el mensajero.
-    Urco: "Dos semanas, desde ahora. No intentéis cambiarlo, ni detenerlo. No podréis. Solo apreciar los momentos hasta entonces. Que valga la pena."
+        Historiador: Y el Urco entonces, le concedería un último regalo. La bestia que todos temen encontrarse, demostrando una vez más al héroe que él solo es el mensajero.
+        Urco: "Dos semanas, desde ahora. No intentéis cambiarlo, ni detenerlo. No podréis. Solo apreciar los momentos hasta entonces. Que valga la pena."
         <<jump Info>>
 -> Sois una horrible bestia. <<if $heroRole == "Warrior">>
     Urco: "Solo soy el mensajero de un pergamino que nadie quiere desenrollar, y que quemarlo no hará que su información deje de existir."

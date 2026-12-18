@@ -4,6 +4,7 @@ position: -90,-18
 
 Historiador: Nuestro héroe oye el cántico, que lo despierta y saca de su hogar. Extraño sería que viviera solo en una casa así en aquel entonces, lo más probable es que esté dejando a su mujer y su hijo en el interior, todavía durmiendo.
 Historiador: Se coloca entre su hogar y la criatura. [select value={$heroRole} Warrior="El Guerrero sin embargo, se encuentra listo para el combate. Aún con sus sentidos algo nublados." Other="" /] 
+// Comprobar si se puede hacer esto con el select para que no salgan líneas vacías.
 Historiador: [select value={$heroRole} Warrior="Está totalmente alerta, y sabe que puede resistir los cánticos de esta asesina bastante bien." Other="" /]
 ->  [select value={$heroRole} Warrior="Volved al mar, bestia" Farmer="Marchaos, no queremos problemas" other="Alejaos de la costa, extraña criatura"/]
     {$beastName}: "¿Y si no quiero?"
@@ -20,15 +21,11 @@ Historiador: [select value={$heroRole} Warrior="Está totalmente alerta, y sabe 
         <<jump Siren_Fate>>
     -> Callad. No escucharé ni una palabra más.
         <<jump Siren_Combate>>
-    <<if $heroRole == "Warrior">>
-    -> Rodará tu cabeza, maldito pescado.
-    <<modify_beast_defend_weight "Battle System" 2>>
+    -> Rodará tu cabeza, maldito pescado. <<if $heroRole == "Warrior">>
+        <<modify_beast_defend_weight "Battle System" 2>>
         <<jump Siren_Combate>>
-    <<endif>>
-    <<if $heroRole == "Farmer">>
-    -> Solo quiero volver a casa.
+    -> Solo quiero volver a casa. <<if $heroRole == "Farmer">>
         <<jump Siren_Fate>>
-    <<endif>>
 -> -Desenfundar- <<if $heroRole == "Warrior">>
     {$beastName}: "¿Os atrevéis?"
     {$heroName}: No me das miedo.
@@ -58,7 +55,7 @@ position: 303,3
 {$heroName}: "¿Me creeis tan ingenuo?"
 {$beastName}: "Ingenuo no. Solo."
 -> Os lo he advertido. <<if $warrior_flag1 == true>>
-<<modify_beast_defend_weight "Battle System" 1>>
+    <<modify_beast_defend_weight "Battle System" 1>>
     <<jump Siren_Combate>>
 -> Mi soledad no es asunto vuestro.
     <<if $heroRole == "Warrior">>
@@ -68,17 +65,13 @@ position: 303,3
     <<else>>
     {$beastName}: No hay nada que hacer, pero os dejaré marchar.
     <<endif>>
-    <<if $heroRole == "Warrior">>
-    -> [select value={$heroRole} Warrior="Y con una espada tan afilada." other="" /]
+    -> [select value={$heroRole} Warrior="Y con una espada tan afilada." other="" /] <<if $heroRole == "Warrior">>
         <<jump Siren_NoInfo>>
-    -> [select value={$heroRole} Warrior="Ya os he escuchado suficiente, embaucadora." other="" /]
-    <<modify_beast_defend_weight "Battle System" 1>>
+    -> [select value={$heroRole} Warrior="Ya os he escuchado suficiente, embaucadora." other="" /] <<if $heroRole == "Warrior">>
+        <<modify_beast_defend_weight "Battle System" 1>>
         <<jump Siren_Combate>>
-    <<endif>>
-    <<if $heroRole == "Farmer">>
-    -> Os ofrezco mi cosecha.
+    -> Os ofrezco mi cosecha. <<if $heroRole == "Farmer">>
         <<jump Siren_Info>>
-    <<endif>>
     -> Pues sí, la verdad lo estoy.
         <<jump Siren_Info>>
 -> Mi hoja está sedienta <<if $heroRole == "Warrior">>
