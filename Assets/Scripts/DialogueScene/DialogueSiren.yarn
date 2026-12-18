@@ -1,11 +1,16 @@
 title: Siren_Start
+position: -90,-18
 ---
 
-{$heroName}: La sirena aparece. Señal de mal augurio. Trae a los ahogados. [select value={$heroRole} Warrior="Los provoca ella." Farmer="Y yo con la cosecha sin recoger." other="" /]
+Historiador: Nuestro héroe oye el cántico, que lo despierta y saca de su hogar. Extraño sería que viviera solo en una casa así en aquel entonces, lo más probable es que esté dejando a su mujer y su hijo en el interior, todavía durmiendo.
+Historiador: Se coloca entre su hogar y la criatura. [select value={$heroRole} Warrior="El Guerrero sin embargo, se encuentra listo para el combate. Aún con sus sentidos algo nublados." Other="" /] 
+Historiador: [select value={$heroRole} Warrior="Está totalmente alerta, y sabe que puede resistir los cánticos de esta asesina bastante bien." Other="" /]
 ->  [select value={$heroRole} Warrior="Volved al mar, bestia" Farmer="Marchaos, no queremos problemas" other="Alejaos de la costa, extraña criatura"/]
-    {$beastName}: ¿Y si no quiero?
+    {$beastName}: "¿Y si no quiero?"
+    <<modify_beast_attack_weight "Battle System" 2>>
+    <<modify_beast_talk_weight "Battle System" 2>>
     <<if $heroRole == "Warrior">>
-    {$beastName}: Las olas no perdonan.
+    {$beastName}: "Acompañadme al agua, noble guerrero. Estáis cansado."
     <<elseif $heroRole == "Farmer">>
     {$beastName}: Solo sois un pobre campesino.
     <<else>>
@@ -13,61 +18,90 @@ title: Siren_Start
     <<endif>>
     -> Tienes razón.
         <<jump Siren_Fate>>
-    -> He de intentarlo.
-        <<jump Combate>>
+    -> Callad. No escucharé ni una palabra más.
+        <<jump Siren_Combate>>
     <<if $heroRole == "Warrior">>
-    -> Sí, si os atravieso.
-        <<jump Combate>>
+    -> Rodará tu cabeza, maldito pescado.
+    <<modify_beast_defend_weight "Battle System" 2>>
+        <<jump Siren_Combate>>
     <<endif>>
     <<if $heroRole == "Farmer">>
     -> Solo quiero volver a casa.
         <<jump Siren_Fate>>
     <<endif>>
 -> -Desenfundar- <<if $heroRole == "Warrior">>
-    {$beastName}: ¿Os atrevéis?
+    {$beastName}: "¿Os atrevéis?"
     {$heroName}: No me das miedo.
-    <<jump Combate>>
+    <<modify_beast_defend_weight "Battle System" 2>>
+    <<jump Siren_Combate>>
 -> -Levantar la horca- <<if $heroRole == "Farmer">>
     {$beastName}: ¿Con eso pretendéis asustarme?
-    <<jump Combate>>
--> Peor augurio es mi presencia <<if $heroRole == "Warrior">>
-    {$beastName}: Mi canto es más claro.
+    <<jump Siren_Combate>>
+-> Sabes que morirás esta noche. <<if $heroRole == "Warrior">>
+    {$beastName}: "¿Me matarías y perderías mi hermosa voz?"
+    <<set $warrior_flag1  = true>>
+    <<modify_beast_talk_weight "Battle System" 1>>
     <<jump Siren_Fate>>
 -> Mi cosecha ya está perdida <<if $heroRole == "Farmer">>
     {$beastName}: Entonces nada tenéis que perder.
     <<jump Siren_Fate>>
 -> ¿Qué hacéis aquí?
-    {$beastName}: Anuncio la tormenta.
+    {$beastName}: "Estoy sola, y busco compañía."
+    <<modify_beast_talk_weight "Battle System" 1>>
+    <<modify_beast_attack_weight "Battle System" 1>>
     <<jump Siren_Fate>>
 ===
 
 title: Siren_Fate
+position: 303,3
 ---
-{$heroName}: ¿Quién se ahogará?
-{$beastName}: Tu hermano.
--> Os lo he advertido. <<if $heroRole == "Warrior">>
-    <<jump Combate>>
--> Debe haber algo que hacer.
+{$heroName}: "¿Me creeis tan ingenuo?"
+{$beastName}: "Ingenuo no. Solo."
+-> Os lo he advertido. <<if $warrior_flag1 == true>>
+<<modify_beast_defend_weight "Battle System" 1>>
+    <<jump Siren_Combate>>
+-> Mi soledad no es asunto vuestro.
     <<if $heroRole == "Warrior">>
-    {$beastName}: Quedaos con él en tierra firme.
+    {$beastName}: "Los guerreros siempre tan testarudos. Y tan tristes y necesitados de amor."
     <<elseif $heroRole == "Farmer">>
     {$beastName}: Devolved a la tierra lo que le debéis.
     <<else>>
     {$beastName}: No hay nada que hacer, pero os dejaré marchar.
     <<endif>>
     <<if $heroRole == "Warrior">>
-    -> [select value={$heroRole} Warrior="Lo protegeré." other="" /]
-        <<jump NoInfo>>
-    -> [select value={$heroRole} Warrior="Habrá más batallas." other="" /]
-        <<jump Combate>>
+    -> [select value={$heroRole} Warrior="Y con una espada tan afilada." other="" /]
+        <<jump Siren_NoInfo>>
+    -> [select value={$heroRole} Warrior="Ya os he escuchado suficiente, embaucadora." other="" /]
+    <<modify_beast_defend_weight "Battle System" 1>>
+        <<jump Siren_Combate>>
     <<endif>>
     <<if $heroRole == "Farmer">>
     -> Os ofrezco mi cosecha.
-        <<jump Info>>
+        <<jump Siren_Info>>
     <<endif>>
-    -> Gracias.
-        <<jump Info>>
--> Sois una horrible bestia. <<if $heroRole == "Warrior">>
-    {$beastName}: Solo soy la mensajera.
-    <<jump NoInfo>>
+    -> Pues sí, la verdad lo estoy.
+        <<jump Siren_Info>>
+-> Mi hoja está sedienta <<if $heroRole == "Warrior">>
+    {$beastName}: "Está bien, me marcharé."
+    <<jump Siren_NoInfo>>
+===
+
+title: Siren_Info
+position: 594,-36
+---
+Historiador: El héroe se sumerge en las aguas, donde la sirena lo recibe con los brazos abiertos.
+===
+
+title: Siren_NoInfo
+position: 568,216
+---
+Historiador: La sirena se estremece ante las amenazas del héroe. No tiene nada que hacer aquí.
+===
+
+title: Siren_Combate
+position: 94,320
+---
+Historiador: Y así, comenzó la batalla.
+<<start_battle "Battle System">>
+<<jump Battle>>
 ===

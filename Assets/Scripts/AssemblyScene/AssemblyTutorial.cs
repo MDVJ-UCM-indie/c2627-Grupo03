@@ -14,11 +14,11 @@ public class AssemblyTutorial : MonoBehaviour, IPointerDownHandler
     private int tutorialIndex;
     private bool tutorialCanNext;
 
-    private String[] tutorialTips = {"Ante tí tienes una mesa con una serie de fragmentos que cuentan una historia, intenta montarlos para empezar a interpretar.",
-     "Para montar la tabla tienes que arrastrar los fragmentos a los lugares correctos.",
-     "Hay dos tipos de fragmentos, los héroes, que representan a la figura que protagoniza la historia",
-     "Y las bestias, que son quien plantea el drama de la historia",
-     "Prueba a arrastrar uno de los fragmentos, verás que brillan al pasar por encima del lugar al que pertenecen"};
+    private String[] tutorialTips = {"Pues bueno, a reconstruir la tabla e interpretar los hechos. A ver qué tal se me da, espero que a los académicos les guste.",
+     "Parece que hay una especie de casa o edificio, una luna y algo como si fueran olas. Tiene pinta de que representa una escena costera, tiene sentido siendo de Vigo.",
+     "Y respecto a los fragmentos sueltos, por un lado tengo estos, que parecen ser del posible héroe de la historia.",
+     "Y por otro, estos que representan más unas bestias. Los antagonistas principales de relatos así, sin duda.",
+     "Solo tengo que arrastrarlos hasta su lugar en la tabla, y ver por qué combinación me decanto. Y además, siempre puedo inspeccionarlos más de cerca con el clic derecho."};
     
     public AssemblyTypeWriter assemblyText;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
