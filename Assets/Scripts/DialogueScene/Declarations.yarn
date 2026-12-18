@@ -15,4 +15,6 @@
 <<declare $hero_talk_option = "Hablar">>
 <<declare $hero_dialogue = "">>
 <<declare $beast_dialogue = "">>
+
+<<declare $warrior_flag1= false>>
 ===

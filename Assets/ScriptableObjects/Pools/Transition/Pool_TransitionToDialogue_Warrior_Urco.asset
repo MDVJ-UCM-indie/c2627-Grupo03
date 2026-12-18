@@ -13,6 +13,4 @@ MonoBehaviour:
   m_Name: Pool_TransitionToDialogue_Warrior_Urco
   m_EditorClassIdentifier: Assembly-CSharp::TextPool
   _texts:
-  - Text: '{heroName}, un {heroRole} de rostro cansado, se adentra en el bosque siguiendo el rastro de {beastName}.
-
-      Los aldeanos aseguran que la bestia no ha dejado de rondar sus campos desde hace semanas.'
+  - Text: "De las aguas surge una bestia, un ser cuadr\xFApedo de inmenso tama\xF1o, con cuernos en su cabeza y cadenas en su espalda. Se trata del Can do Urco, un ser de pesadilla que dicen que es un signo de mal augurio, una se\xF1al de una muerte pr\xF3xima. "
