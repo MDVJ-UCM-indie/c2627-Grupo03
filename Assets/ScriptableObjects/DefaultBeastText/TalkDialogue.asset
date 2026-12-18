@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: TalkDialogue
   m_EditorClassIdentifier: Assembly-CSharp::TextPool
   _texts:
-  - Text: Eres un necio.
-  - Text: Eres un necio.
-  - Text: Eres un necio.
+  - Text: "Me hago responsable de mi l\xFAgubre presencia, mas no de tu destino."
+  - Text: "No soy yo quien dicta el fin de los d\xEDas; solo soy la sombra que viene a anunciarlo."
+  - Text: "Un presagio a tiempo es m\xE1s honesto que tus convicciones. Negarse a reconocerlo es un acto ego\xEDsta."

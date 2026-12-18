@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: TalkDialogue
   m_EditorClassIdentifier: Assembly-CSharp::TextPool
   _texts:
-  - Text: "Eres est\xFApido."
-  - Text: "Eres est\xFApido."
-  - Text: "Eres est\xFApido."
+  - Text: "No luches contra la marea, peque\xF1o mortal. El fondo del agua es silencioso y dulce."
+  - Text: "Me encanta el sonido que hac\xE9is los de tierra firme cuando os qued\xE1is sin aliento."
+  - Text: "Canta para m\xED cuando te hiera; quiero o\xEDr qu\xE9 melod\xEDa produce tu miedo."

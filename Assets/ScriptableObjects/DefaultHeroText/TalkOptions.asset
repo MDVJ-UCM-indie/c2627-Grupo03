@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: TalkOptions
   m_EditorClassIdentifier: Assembly-CSharp::TextPool
   _texts:
-  - Text: "\"Pagar\xE1s por tu injurioso presagio\""
-  - Text: "\"Pagar\xE1s por tu injurioso presagio\""
-  - Text: "\"Pagar\xE1s por tu injurioso presagio\""
+  - Text: Desafiar a la bestia
+  - Text: Apaciguar el ambiente
+  - Text: Desconcertar a la criatura

@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: TalkDialogue
   m_EditorClassIdentifier: Assembly-CSharp::TextPool
   _texts:
-  - Text: "Pagar\xE1s por tu injurioso presagio."
-  - Text: "Pagar\xE1s por tu injurioso presagio."
-  - Text: "Pagar\xE1s por tu injurioso presagio."
+  - Text: "Hundir\xE9 mi espada en tu garganta y te arrancar\xE9 la cabeza."
+  - Text: "Al\xE9jate en paz y ambos saldremos con vida de aqu\xED."
+  - Text: "Tienes un aspecto terrible\u2026 \xBFAcaso llevas d\xEDas sin dormir?."
