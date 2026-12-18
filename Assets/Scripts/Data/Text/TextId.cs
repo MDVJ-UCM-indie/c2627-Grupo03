@@ -8,4 +8,5 @@ public enum TextId
     TalkConversationHero,
     TalkConversationBeast,
     AudienceReaction,
+    ProfessorFeedback,
 }

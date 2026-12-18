@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f70f07a0b6d1a4e9b8d7e93c73228729, type: 3}
+  m_Name: ProfessorTexts
+  m_EditorClassIdentifier: Assembly-CSharp::TextTable
+  _entries:
+  - _id: 8
+    _heroRole:
+      _use: 0
+      _value: 0
+    _beastRole:
+      _use: 0
+      _value: 0
+    _outcome:
+      _use: 0
+      _value: 0
+    _heroAction:
+      _use: 0
+      _value: 0
+    _beastAction:
+      _use: 0
+      _value: 0
+    _professor:
+      _use: 1
+      _value: 0
+    _useSelectedOptionIndex: 0
+    _selectedOptionIndex: 0
+    _pool: {fileID: 11400000, guid: 3bcba3c0b13a04c0fb5edb38beb15e56, type: 2}
+  - _id: 8
+    _heroRole:
+      _use: 0
+      _value: 0
+    _beastRole:
+      _use: 0
+      _value: 0
+    _outcome:
+      _use: 0
+      _value: 0
+    _heroAction:
+      _use: 0
+      _value: 0
+    _beastAction:
+      _use: 0
+      _value: 0
+    _professor:
+      _use: 1
+      _value: 1
+    _useSelectedOptionIndex: 0
+    _selectedOptionIndex: 0
+    _pool: {fileID: 11400000, guid: 3ba7fce56147647e4a27fc3351bbd817, type: 2}
+  - _id: 8
+    _heroRole:
+      _use: 0
+      _value: 0
+    _beastRole:
+      _use: 0
+      _value: 0
+    _outcome:
+      _use: 0
+      _value: 0
+    _heroAction:
+      _use: 0
+      _value: 0
+    _beastAction:
+      _use: 0
+      _value: 0
+    _professor:
+      _use: 1
+      _value: 2
+    _useSelectedOptionIndex: 0
+    _selectedOptionIndex: 0
+    _pool: {fileID: 11400000, guid: d93ec9c4799d34865817f891c430f0c6, type: 2}
+  - _id: 8
+    _heroRole:
+      _use: 0
+      _value: 0
+    _beastRole:
+      _use: 0
+      _value: 0
+    _outcome:
+      _use: 0
+      _value: 0
+    _heroAction:
+      _use: 0
+      _value: 0
+    _beastAction:
+      _use: 0
+      _value: 0
+    _professor:
+      _use: 1
+      _value: 3
+    _useSelectedOptionIndex: 0
+    _selectedOptionIndex: 0
+    _pool: {fileID: 11400000, guid: 88d9c1713e7c142e1b63f8f20de52c0b, type: 2}
