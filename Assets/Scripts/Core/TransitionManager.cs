@@ -1,70 +1,81 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using Yarn.Unity;
 
 public class TransitionManager : MonoBehaviour
 {
+    [SerializeField] private DialogueRunner _runner;
     [SerializeField] private CanvasGroup _content;
-    [SerializeField] private TMP_Text _label;
     [SerializeField] private TextTable _table;
-    [SerializeField] private float _holdTime = 3f;
+    [SerializeField] private TMP_Text _lineText;
+    [SerializeField] private CanvasGroup _lineGroup;
+    [SerializeField] private string _startNode = "Transition";
     [SerializeField] private float _fadeOutTime = 1f;
-    [SerializeField] private float _charactersPerSecond = 40f;
 
-    private void Start()
-    {
-        StartCoroutine(Run());
-    }
-
-    private IEnumerator Run()
+    private async void Start()
     {
         GameManager manager = GameManager.Instance;
         string target = manager.TransitionTarget;
         bool capture = manager.CurrentTransition == TransitionId.ToEvaluation;
 
         _content.alpha = 1f;
-        yield return Type(Format(GetText(manager), manager.CurrentLevel));
+        _runner.VariableStorage.SetValue("$transitionText", Format(GetText(manager), manager.CurrentLevel));
 
-        yield return new WaitForSecondsRealtime(_holdTime);
-
-        if (!capture)
+        if (capture)
         {
-            yield return Fade(1f, 0f, _fadeOutTime);
+            CaptureWhenComplete(manager);
         }
 
-        manager.GoTo(target, capture);
-    }
+        await _runner.RunDialogue(_startNode, destroyCancellationToken);
 
-    private IEnumerator Type(string text)
-    {
-        _label.text = text;
-        _label.maxVisibleCharacters = 0;
-        _label.ForceMeshUpdate();
-
-        int total = _label.textInfo.characterCount;
-        float elapsed = 0f;
-
-        while (_label.maxVisibleCharacters < total)
+        if (capture)
         {
-            elapsed += Time.unscaledDeltaTime;
-            _label.maxVisibleCharacters = Mathf.Min(total, Mathf.FloorToInt(elapsed * _charactersPerSecond));
-            yield return null;
+            manager.GoToImmediate(target);
+            return;
         }
 
-        _label.maxVisibleCharacters = total;
+        await Fade(1f, 0f, _fadeOutTime);
+        manager.GoTo(target);
     }
 
-    private IEnumerator Fade(float from, float to, float time)
+    private async void CaptureWhenComplete(GameManager manager)
+    {
+        try
+        {
+            while (!IsLineComplete())
+            {
+                await Awaitable.NextFrameAsync(destroyCancellationToken);
+            }
+
+            await Awaitable.EndOfFrameAsync(destroyCancellationToken);
+            manager.SetLastFrame(ScreenCapture.CaptureScreenshotAsTexture());
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    private bool IsLineComplete()
+    {
+        return !string.IsNullOrEmpty(_lineText.text)
+            && _lineText.textInfo.characterCount > 0
+            && _lineText.maxVisibleCharacters >= _lineText.textInfo.characterCount
+            && _lineGroup.alpha >= 0.99f;
+    }
+
+    private async Awaitable Fade(float from, float to, float time)
     {
         float elapsed = 0f;
+
         while (elapsed < time)
         {
             elapsed += Time.unscaledDeltaTime;
             _content.alpha = Mathf.Lerp(from, to, elapsed / time);
-            yield return null;
+            await Awaitable.NextFrameAsync(destroyCancellationToken);
         }
+
         _content.alpha = to;
     }
 
