@@ -127,4 +127,12 @@ public class GameManager : MonoBehaviour
         yield return ScreenFader.Instance.FadeTo(1f);
         SceneManager.LoadScene(sceneName);
     }
+
+    public void RestartGame()
+    {
+        Career = new CareerState(Resources.Load<ApprovalSettings>("ApprovalSettings"));
+        CurrentTransition = TransitionId.None;
+        TransitionTarget = null;
+        GoTo(SceneNames.Assembly);
+    }
 }
