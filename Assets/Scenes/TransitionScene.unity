@@ -435,6 +435,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickToAdvance
   _advancer: {fileID: 118472233}
+--- !u!225 &118472237 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 2958262985454349543, guid: 52571f68872914e24837210513edea1d, type: 3}
+  m_PrefabInstance: {fileID: 118472232}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &194035100
 GameObject:
   m_ObjectHideFlags: 0
@@ -803,6 +808,8 @@ MonoBehaviour:
   _runner: {fileID: 241613259}
   _content: {fileID: 1202922493}
   _table: {fileID: 11400000, guid: f885ac6a41dee45e1af076c39aa02430, type: 2}
+  _lineText: {fileID: 1185925495}
+  _lineGroup: {fileID: 118472237}
   _startNode: Transition
   _fadeOutTime: 0
 --- !u!4 &762253227

@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using Yarn.Unity;
 
@@ -7,6 +9,8 @@ public class TransitionManager : MonoBehaviour
     [SerializeField] private DialogueRunner _runner;
     [SerializeField] private CanvasGroup _content;
     [SerializeField] private TextTable _table;
+    [SerializeField] private TMP_Text _lineText;
+    [SerializeField] private CanvasGroup _lineGroup;
     [SerializeField] private string _startNode = "Transition";
     [SerializeField] private float _fadeOutTime = 1f;
 
@@ -19,14 +23,46 @@ public class TransitionManager : MonoBehaviour
         _content.alpha = 1f;
         _runner.VariableStorage.SetValue("$transitionText", Format(GetText(manager), manager.CurrentLevel));
 
-        await _runner.RunDialogue(_startNode, destroyCancellationToken);
-
-        if (!capture)
+        if (capture)
         {
-            await Fade(1f, 0f, _fadeOutTime);
+            CaptureWhenComplete(manager);
         }
 
-        manager.GoTo(target, capture);
+        await _runner.RunDialogue(_startNode, destroyCancellationToken);
+
+        if (capture)
+        {
+            manager.GoToImmediate(target);
+            return;
+        }
+
+        await Fade(1f, 0f, _fadeOutTime);
+        manager.GoTo(target);
+    }
+
+    private async void CaptureWhenComplete(GameManager manager)
+    {
+        try
+        {
+            while (!IsLineComplete())
+            {
+                await Awaitable.NextFrameAsync(destroyCancellationToken);
+            }
+
+            await Awaitable.EndOfFrameAsync(destroyCancellationToken);
+            manager.SetLastFrame(ScreenCapture.CaptureScreenshotAsTexture());
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    private bool IsLineComplete()
+    {
+        return !string.IsNullOrEmpty(_lineText.text)
+            && _lineText.textInfo.characterCount > 0
+            && _lineText.maxVisibleCharacters >= _lineText.textInfo.characterCount
+            && _lineGroup.alpha >= 0.99f;
     }
 
     private async Awaitable Fade(float from, float to, float time)

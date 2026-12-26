@@ -135,4 +135,15 @@ public class GameManager : MonoBehaviour
         TransitionTarget = null;
         GoTo(SceneNames.Assembly);
     }
+
+    public void SetLastFrame(Texture2D frame)
+    {
+        ClearLastFrame();
+        LastFrame = frame;
+    }
+
+    public void GoToImmediate(string sceneName)
+    {
+        SceneManager.LoadScene(sceneName);
+    }
 }
