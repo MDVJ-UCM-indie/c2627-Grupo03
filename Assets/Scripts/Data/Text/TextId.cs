@@ -9,4 +9,5 @@ public enum TextId
     TalkConversationBeast,
     AudienceReaction,
     ProfessorFeedback,
+    PieceInspected,
 }

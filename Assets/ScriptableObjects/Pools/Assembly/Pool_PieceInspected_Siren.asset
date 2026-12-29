@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fda3691c433f41342866604c0d8ee469, type: 3}
+  m_Name: Pool_PieceInspected_Siren
+  m_EditorClassIdentifier: Assembly-CSharp::TextPool
+  _texts:
+  - Text: "Figura antropom\xF3rfica cerca del agua\u2026 Me parece que encaja con el contexto de los dem\xE1s grabados."
+  - Text: "Un ser con aletas\u2026 Zona que podr\xEDa interpretarse como un mar\u2026 Resulta l\xF3gico que esta pieza forme parte de esta historia."
+  - Text: "\xBFY si esto es algo que atrae hacia el agua en lugar de salir del mismo? El h\xE9roe podr\xEDa sufrir de su tentaci\xF3n."
