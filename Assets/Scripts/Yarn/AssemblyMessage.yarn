@@ -1,0 +1,32 @@
+﻿title: AssemblyMessage
+---
+{$messageText}
+===
+
+title: AssemblyFragmentPlaced
+---
+Fragmento colocado
+===
+
+title: AssemblyReadyToInterpret
+---
+Listo para interpretar
+===
+
+title: FragmentInspect
+when: $fragmentRole == "Urco"
+---
+Una bestia, un animal. Parece cuadrúpedo, peludo y gigantesco. No hay muchas criaturas mitológicas así en España… ¿Podría ser un Urco? Lobo gigantesco, sale del océano, es un presagio de muerte… Tiene un aspecto ominoso, y con lo que parece mostrar la tabla no sería descabellado.
+===
+
+title: FragmentInspect
+when: $fragmentRole == "Siren"
+---
+Parece casi una persona, pero no del todo. Tiene rasgos que no son los característicos de una representación humana. ¿Un híbrido? Con lo que muestra la tabla, ¿Tal vez una sirena? Viles asesinas, con una voz que cautiva hasta al más puro de corazón… Hay culturas en las que eran seres acuáticos, no voladores. Podría ser el caso.
+===
+
+title: FragmentInspect
+when: $fragmentRole == "Warrior"
+---
+Este es definitivamente humano. Aunque tiene añadidos en algunas partes del cuerpo, como si fuera equipo de algún tipo. Muchos guerreros eran representados en tablas de este estilo, podría ser uno. Con un casco y un arma, sería un oponente plausible para una bestia mitológica.
+===
