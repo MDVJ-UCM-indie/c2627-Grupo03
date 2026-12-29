@@ -18,7 +18,9 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
     [SerializeField] private float sizeSpeed = 0.2f;
     [Tooltip("Radius for the fragment to detect the slot when dragging")]
     [SerializeField] private float dropRadius = 0.0f;
-    
+
+    private FragmentCloseUp closeUp;
+
     private bool isDragging;
     private Vector3 grabOffset;
     private Vector3 originalPosition;
@@ -28,7 +30,7 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
 
     private bool attached;
     private DropTarget slotAttached;
-    
+
     private Vector3 mousePositionToFollow;
     private Vector3 originalScale;
     private Vector3 newScale;
@@ -44,7 +46,7 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
         Plane dragPlane = new Plane(mainCamera.transform.forward, transform.position);
         Ray ray = mainCamera.ScreenPointToRay(eventData.position);
 
-        if(!dragPlane.Raycast(ray, out float distance))
+        if (!dragPlane.Raycast(ray, out float distance))
         {
             worldPosition = default;
             return false;
@@ -68,7 +70,7 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
 
     private void MoveToFront()
     {
-        if(spriteRenderer != null)
+        if (spriteRenderer != null)
         {
             originalSortingOrder = spriteRenderer.sortingOrder;
             spriteRenderer.sortingOrder = dragSortingOrder;
@@ -79,7 +81,7 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
     {
         isCheckingUpClose = true;
         MoveToFront();
-        GameObject.Find("Canvas").GetComponent<FragmentCloseUp>().CheckFragmentUpClose(this.gameObject);
+        closeUp.CheckFragmentUpClose(this.gameObject);
         transform.position = new Vector3(3.0f, 2.0f, transform.position.z);
         transform.localScale = new Vector3(3.0f, 3.0f, transform.localScale.z);
     }
@@ -88,30 +90,31 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
     {
         isCheckingUpClose = false;
         RestoreOrder();
-        GameObject.Find("Canvas").GetComponent<FragmentCloseUp>().UncheckFragmentUpClose();
+        closeUp.UncheckFragmentUpClose();
         transform.position = originalPosition;
         transform.localScale = originalScale;
     }
     public void OnPointerDown(PointerEventData eventData)
     {
-        if(eventData.button == PointerEventData.InputButton.Left && !isCheckingUpClose)
+        if (eventData.button == PointerEventData.InputButton.Left && !isCheckingUpClose)
         {
             if (!TryGetMousePosition(eventData, out Vector3 mouseWorldPos))
                 return;
             MoveToFront();
-            if(attached)
+            if (attached)
             {
                 DetachFromSlot();
             }
             newScale = new Vector3(originalScale.x * sizeMult, originalScale.y * sizeMult, originalScale.z);
             needScaleChange = true;
-            
+
             grabOffset = transform.position - mouseWorldPos;
             setMousePositionToFollow(mouseWorldPos);
             isDragging = true;
-        }else if(eventData.button == PointerEventData.InputButton.Right || (eventData.button == PointerEventData.InputButton.Left && isCheckingUpClose))
+        }
+        else if (eventData.button == PointerEventData.InputButton.Right || (eventData.button == PointerEventData.InputButton.Left && isCheckingUpClose))
         {
-            if (!attached  && !isDragging)
+            if (!attached && !isDragging)
             {
                 if (!isCheckingUpClose)
                     CheckFragmentUpClose();
@@ -124,33 +127,33 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
     private static long SortingValue(Collider2D collider)
     {
         var renderer = collider.GetComponentInParent<SpriteRenderer>();
-        if(renderer == null)
+        if (renderer == null)
             return 0;
-        
+
         return (long)SortingLayer.GetLayerValueFromID(renderer.sortingLayerID) * 100000 + renderer.sortingOrder;
     }
 
     private DropTarget FindSlotToAttach(PointerEventData eventData)
     {
-        if(!TryGetMousePosition(eventData, out Vector3 point))
+        if (!TryGetMousePosition(eventData, out Vector3 point))
             return null;
-        
+
         Collider2D[] targetsHit = dropRadius > 0.0f
             ? Physics2D.OverlapCircleAll(point, dropRadius)
             : Physics2D.OverlapPointAll(point);
         DropTarget best = null;
         long bestSort = long.MinValue;
 
-        foreach(Collider2D hit in targetsHit)
+        foreach (Collider2D hit in targetsHit)
         {
-            if(hit == null || hit.transform.IsChildOf(transform))
+            if (hit == null || hit.transform.IsChildOf(transform))
                 continue;
             var target = hit.GetComponentInParent<DropTarget>();
-            if(target == null)
+            if (target == null)
                 continue;
-            
+
             long sort = SortingValue(hit);
-            if(sort > bestSort)
+            if (sort > bestSort)
             {
                 bestSort = sort;
                 best = target;
@@ -158,7 +161,7 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
         }
         return best;
     }
-    
+
     private void SetOutline(bool enabled)
     {
         spriteRenderer.material.SetFloat("_OutlineThickness", enabled ? 4f : 0f);
@@ -166,28 +169,30 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
 
     public void OnDrag(PointerEventData eventData)
     {
-        if(!isDragging)
+        if (!isDragging)
             return;
-        if(!TryGetMousePosition(eventData, out Vector3 mouseWorldPos))
+        if (!TryGetMousePosition(eventData, out Vector3 mouseWorldPos))
             return;
 
         setMousePositionToFollow(mouseWorldPos);
 
         DropTarget target = FindSlotToAttach(eventData);
 
-        if(target != null && target.TryAcceptPiece(this, true) && Vector3.Distance (transform.position, mouseWorldPos) < 1.0f)
+        if (target != null && target.TryAcceptPiece(this, true) && Vector3.Distance(transform.position, mouseWorldPos) < 1.0f)
         {
             SetOutline(true);
-        }else{
+        }
+        else
+        {
             SetOutline(false);
         }
     }
 
     private bool AttachToSlot(DropTarget targetSlot)
     {
-        if(targetSlot == null || !targetSlot.TryAcceptPiece(this, false))
+        if (targetSlot == null || !targetSlot.TryAcceptPiece(this, false))
             return false;
-        
+
         transform.SetParent(targetSlot.transform);
         transform.position = targetSlot.transform.position;
         slotAttached = targetSlot;
@@ -199,14 +204,14 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
     {
         DropTarget targetSlot = FindSlotToAttach(eventData);
 
-        if(targetSlot != null)
+        if (targetSlot != null)
             attached = AttachToSlot(targetSlot);
         return attached;
     }
 
     private void RestoreOrder()
     {
-        if(spriteRenderer != null)
+        if (spriteRenderer != null)
         {
             spriteRenderer.sortingOrder = originalSortingOrder;
         }
@@ -214,12 +219,12 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
 
     public bool FragmentOverTable(PointerEventData eventData)
     {
-        if(!TryGetMousePosition(eventData, out Vector3 point))
+        if (!TryGetMousePosition(eventData, out Vector3 point))
             return false;
         Collider2D[] hits = Physics2D.OverlapPointAll(point);
-        foreach(Collider2D hit in hits)
+        foreach (Collider2D hit in hits)
         {
-            if(hit.gameObject == originalParent.gameObject)
+            if (hit.gameObject == originalParent.gameObject)
             {
                 return true;
             }
@@ -229,7 +234,7 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
 
     public void OnPointerUp(PointerEventData eventData)
     {
-        if(!isDragging)
+        if (!isDragging)
             return;
         isOverSideTable = FragmentOverTable(eventData);
         RestoreOrder();
@@ -237,17 +242,17 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
 
         newScale = originalScale;
         needScaleChange = true;
-        
-        if(!TryAttachToSlot(eventData))
+
+        if (!TryAttachToSlot(eventData))
         {
-            if(returnOnRelease)
+            if (returnOnRelease)
             {
                 Vector2 newOriginalPos = originalParent.GetComponent<FragmentSpawner>().RandomPointOnTable();
                 originalPosition = new Vector3(newOriginalPos.x, newOriginalPos.y, originalPosition.z);
             }
             return;
         }
-        GameObject.Find("Canvas").GetComponent<FragmentCloseUp>().FragmentGrabText(this.gameObject);
+        closeUp.FragmentGrabText(this.gameObject);
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -269,30 +274,34 @@ public class Draggable : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
         originalScale = transform.localScale;
         needScaleChange = false;
         SetOutline(false);
-        if(transform.parent != null)
+        if (transform.parent != null)
             originalParent = transform.parent.transform;
-        if(returnOnRelease)
+        if (returnOnRelease)
             originalPosition = transform.position;
+
+        closeUp = FindAnyObjectByType<FragmentCloseUp>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(isDragging)
+        if (isDragging)
         {
             transform.position = Vector3.Lerp(transform.position, mousePositionToFollow, Time.deltaTime * followSmoothness);
-        }else if (!isDragging && !attached && returnOnRelease && !isCheckingUpClose  && !isOverSideTable){
+        }
+        else if (!isDragging && !attached && returnOnRelease && !isCheckingUpClose && !isOverSideTable)
+        {
             transform.position = Vector3.Lerp(transform.position, originalPosition, Time.deltaTime * returnSpeed);
         }
 
-        if(needScaleChange && !attached)
+        if (needScaleChange && !attached)
         {
             float changeSpeed = sizeSpeed / 2.5f;
             transform.localScale = Vector3.SmoothDamp(transform.localScale, newScale, ref scaleChangeVelocity, changeSpeed);
-            if(scaleChangeVelocity.sqrMagnitude < 0.0001f)
+            if (scaleChangeVelocity.sqrMagnitude < 0.0001f)
             {
                 needScaleChange = false;
-                scaleChangeVelocity = new Vector3 (0.0f, 0.0f, 2.0f);
+                scaleChangeVelocity = new Vector3(0.0f, 0.0f, 2.0f);
             }
         }
     }

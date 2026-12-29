@@ -17,4 +17,6 @@
 <<declare $beast_dialogue = "">>
 <<declare $warrior_flag1= false>>
 <<declare $transitionText = "">>
+<<declare $messageText = "">>
+<<declare $fragmentRole = "">>
 ===

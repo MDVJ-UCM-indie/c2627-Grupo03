@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: AssemblyTexts
   m_EditorClassIdentifier: Assembly-CSharp::TextTable
   _entries:
-  - _id: 4
+  - _id: 9
     _heroRole:
       _use: 0
       _value: 0
@@ -29,6 +29,53 @@ MonoBehaviour:
     _beastAction:
       _use: 0
       _value: 0
+    _professor:
+      _use: 0
+      _value: 0
     _useSelectedOptionIndex: 0
     _selectedOptionIndex: 0
-    _pool: {fileID: 11400000, guid: 8b46e96ca82c2476f87e72330e02bee9, type: 2}
+    _pool: {fileID: 11400000, guid: 581b7b1a398b947b3985b468f97abe88, type: 2}
+  - _id: 9
+    _heroRole:
+      _use: 0
+      _value: 0
+    _beastRole:
+      _use: 1
+      _value: 1
+    _outcome:
+      _use: 0
+      _value: 0
+    _heroAction:
+      _use: 0
+      _value: 0
+    _beastAction:
+      _use: 0
+      _value: 0
+    _professor:
+      _use: 0
+      _value: 0
+    _useSelectedOptionIndex: 0
+    _selectedOptionIndex: 0
+    _pool: {fileID: 11400000, guid: 0c3f1c826856449dab67e88d1d57af67, type: 2}
+  - _id: 9
+    _heroRole:
+      _use: 1
+      _value: 0
+    _beastRole:
+      _use: 0
+      _value: 0
+    _outcome:
+      _use: 0
+      _value: 0
+    _heroAction:
+      _use: 0
+      _value: 0
+    _beastAction:
+      _use: 0
+      _value: 0
+    _professor:
+      _use: 0
+      _value: 0
+    _useSelectedOptionIndex: 0
+    _selectedOptionIndex: 0
+    _pool: {fileID: 11400000, guid: fc120c51f1ec148e8a4598ad3af73f5b, type: 2}

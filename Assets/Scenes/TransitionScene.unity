@@ -382,6 +382,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8790380584632356852, guid: 52571f68872914e24837210513edea1d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1477308356}
+    - targetCorrespondingSourceObject: {fileID: 8790380584632356852, guid: 52571f68872914e24837210513edea1d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1477308357}
     - targetCorrespondingSourceObject: {fileID: 3859336324316773512, guid: 52571f68872914e24837210513edea1d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 118472235}
@@ -977,6 +980,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArrowWhenComplete
   _lineText: {fileID: 1185925495}
   _arrow: {fileID: 242425168}
+--- !u!114 &1477308357
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1477308353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf9208b9d39c9294e86729d749d9355e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TriangleMovement
+  speed: 5
+  height: 0.05
 --- !u!1 &1588524099
 GameObject:
   m_ObjectHideFlags: 0
